@@ -49,7 +49,7 @@ test('five independent pages keep all controls/defaults without a form', () => {
   }
 });
 
-test('the original 20 app links retain order, except for the localized recovery planner target', () => {
+test('the original 20 app links retain order, except for the localized recovery and Green picker targets', () => {
   const original = [
     "https://ziontechgroup.com",
     "https://ziontechgroup.com",
@@ -72,13 +72,20 @@ test('the original 20 app links retain order, except for the localized recovery 
     "https://ziontechgroup.com/discovery/",
     "https://ziontechgroup.com/"
   ];
+  const greenRoot = 'https://ziontechgroup.com/green-cloud-picker/';
   const recoveryRoot = 'https://ziontechgroup.com/rto-rpo-planner/';
   for (const [lang,file] of Object.entries(localeFiles)) {
     const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
-    const expected = original.map(href => href === recoveryRoot && lang !== 'en'
-      ? href + file + '#planner-title' : href);
+    const expected = original.map(href => {
+      if (lang === 'en') return href;
+      if (href === recoveryRoot) return href + file + '#planner-title';
+      if (href === greenRoot) return href + file;
+      return href;
+    });
     assert.deepEqual([...html.matchAll(/<a href="(https:[^"]+)"/g)].map(match=>match[1]), expected, lang);
     const suffix = lang === 'en' ? '"' : file + '#planner-title" hreflang="' + lang + '"';
     assert.ok(html.includes('<a href="' + recoveryRoot + suffix), lang);
+    const greenSuffix = lang === 'en' ? '"' : file + '" hreflang="' + lang + '"';
+    assert.ok(html.includes('<a href="' + greenRoot + greenSuffix), lang);
   }
 });

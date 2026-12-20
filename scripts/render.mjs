@@ -44,8 +44,9 @@ function render(lang, x) {
     '<section class="net"><h2>' + esc(x.net) + '</h2><ul>',
     ...net.map((url, i) => {
       const localizedPlanner = url === '/rto-rpo-planner/' && lang !== 'en';
-      const href = hub + url + (localizedPlanner ? slug(lang) + '#planner-title' : '');
-      const props = localizedPlanner ? ' hreflang="' + lang + '"' : '';
+      const localizedGreen = url === '/green-cloud-picker/' && lang !== 'en';
+      const href = hub + url + (localizedPlanner || localizedGreen ? slug(lang) : '') + (localizedPlanner ? '#planner-title' : '');
+      const props = localizedPlanner || localizedGreen ? ' hreflang="' + lang + '"' : '';
       return '<li>' + a(href, x.netLinks[i], props) + '</li>';
     }),
     '</ul><p>' + esc(x.contact) + ' ' + a(hub + '/contact/', x.talk) + '</p></section>',

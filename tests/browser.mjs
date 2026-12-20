@@ -12,6 +12,10 @@ const recoveryHome = 'https://ziontechgroup.com/rto-rpo-planner/';
 const recoveryUrl = lang => recoveryHome + (lang === 'en' ? '' : suffix(lang) + '#planner-title');
 const llmHome = 'https://ziontechgroup.com/llm-cost-optimizer/';
 const llmUrl = lang => llmHome + (lang === 'en' ? '' : suffix(lang) + '#cost-comparison');
+const localeCode = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'};
+const network = 'https://ziontechgroup.com/zion-app-network/';
+const finderUrl = lang => network+'projects-'+localeCode[lang]+'.html#p-cloud-cost-estimator';
+const directoryUrl = lang => network+'directory-'+localeCode[lang]+'.html';
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
 for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
@@ -48,6 +52,14 @@ try {
         // The separate app publishes this native keyboard destination in every locale.
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+llm+'"><main><h1>LLM Cost Optimizer fixture</h1><h2 id="cost-comparison" tabindex="-1">Compare</h2></main></html>'});
+      }
+      if (url === finderUrl(lang).split('#')[0] && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+lang+'"><main><article id="p-cloud-cost-estimator" tabindex="-1"><a id="open-estimator" href="'+home+suffix(lang)+'#estimator-title">Estimator fixture</a></article></main></html>'});
+      }
+      if (url === directoryUrl(lang) && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Directory fixture</h1><a id="return-estimator" href="'+home+suffix(lang)+'#estimator-title">Estimator fixture</a></main></html>'});
       }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
@@ -131,6 +143,30 @@ try {
         url===expected.split('#')[0]||url===expectedGreen||url===expectedLlm.split('#')[0])));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery, Green and LLM routes verified');
+      const requestsBeforeFinder = requests.length;
+      const finder = finderUrl(lang);
+      const expectedDirectory = directoryUrl(lang);
+      const estimator = home+suffix(lang)+'#estimator-title';
+      await page.goto(finder);
+      await page.locator('#p-cloud-cost-estimator:focus').waitFor();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('#open-estimator:focus').getAttribute('href'),estimator);
+      await Promise.all([page.waitForURL(estimator),page.keyboard.press('Enter')]);
+      await page.locator('#estimator-title:focus').waitFor();
+      const directoryLink = page.getByRole('link',{name:x.lowerLinks[6],exact:true});
+      assert.equal(await directoryLink.getAttribute('hreflang'),lang);
+      assert.equal(await directoryLink.getAttribute('href'),expectedDirectory);
+      await page.getByRole('link',{name:x.lowerLinks[5],exact:true}).press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),expectedDirectory);
+      await Promise.all([page.waitForURL(expectedDirectory),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),expectedDirectory);
+      assert.equal(await page.locator('#return-estimator').getAttribute('href'),estimator);
+      assert.ok(requests.slice(requestsBeforeFinder).every(([method,url])=>method==='GET'&&
+        (url.startsWith(home)||url===expectedDirectory||url===finder.split('#')[0])));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: native Finder → Estimator → matching Directory');
+
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }

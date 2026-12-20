@@ -57,7 +57,12 @@ function render(lang, x) {
     '</main><section style="padding:40px 6vw;border-top:1px solid #1c2540;text-align:center">',
     '<h2 style="color:#4da6ff;font-size:1.2rem">' + esc(x.part) + '</h2>',
     '<p style="color:#9fb0d0;margin-top:8px">' + esc(x.explore) + '</p>',
-    '<p style="margin-top:10px;font-size:.92rem">' + lower.slice(0, 7).map((url,i) => a(hub + url, x.lowerLinks[i], style)).join(' · ') + '</p>',
+    '<p style="margin-top:10px;font-size:.92rem">' + lower.slice(0, 7).map((url,i) => {
+      const directory = url === '/zion-app-network/';
+      const href = directory ? url + 'directory-' + (lang === 'pt-BR' ? 'pt' : lang) + '.html' : url;
+      const attrs = directory ? style + ' hreflang="' + lang + '"' : style;
+      return a(hub + href, x.lowerLinks[i], attrs);
+    }).join(' · ') + '</p>',
     '<p style="margin-top:14px">' + [
       a(hub + lower[7], x.lowerLinks[7], ' style="color:#4da6ff"'),
       a(hub + lower[8], x.lowerLinks[8], ' style="color:#4da6ff"'),

@@ -42,7 +42,12 @@ function render(lang, x) {
     '</select><button id="estimate" type="button">' + esc(x.estimate) + '</button>',
     '<div id="res" role="status" aria-live="polite"></div>',
     '<section class="net"><h2>' + esc(x.net) + '</h2><ul>',
-    ...net.map((url, i) => '<li>' + a(hub + url, x.netLinks[i]) + '</li>'),
+    ...net.map((url, i) => {
+      const localizedPlanner = url === '/rto-rpo-planner/' && lang !== 'en';
+      const href = hub + url + (localizedPlanner ? slug(lang) + '#planner-title' : '');
+      const props = localizedPlanner ? ' hreflang="' + lang + '"' : '';
+      return '<li>' + a(href, x.netLinks[i], props) + '</li>';
+    }),
     '</ul><p>' + esc(x.contact) + ' ' + a(hub + '/contact/', x.talk) + '</p></section>',
     '<p style="color:#8793ac;margin-top:30px">© 2026 Zion Tech Group · ' + esc(x.baseline) + '</p>',
     '</main><section style="padding:40px 6vw;border-top:1px solid #1c2540;text-align:center">',

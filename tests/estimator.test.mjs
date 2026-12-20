@@ -48,3 +48,37 @@ test('five independent pages keep all controls/defaults without a form', () => {
     assert.equal(new Set(Object.values(data).map(copy => copy[field])).size, 5, field);
   }
 });
+
+test('the original 20 app links retain order, except for the localized recovery planner target', () => {
+  const original = [
+    "https://ziontechgroup.com",
+    "https://ziontechgroup.com",
+    "https://ziontechgroup.com",
+    "https://ziontechgroup.com/green-cloud-picker/",
+    "https://ziontechgroup.com/llm-cost-optimizer/",
+    "https://ziontechgroup.com/ai-vendor-comparator/",
+    "https://ziontechgroup.com/rto-rpo-planner/",
+    "https://ziontechgroup.com/roi-calculator/",
+    "https://ziontechgroup.com/cloud-services/",
+    "https://ziontechgroup.com/contact/",
+    "https://ziontechgroup.com/zion-ai-quote-builder/",
+    "https://ziontechgroup.com/zion-ai-ticket-triage/",
+    "https://ziontechgroup.com/zion-ai-spare-parts-matcher/",
+    "https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/",
+    "https://ziontechgroup.com/zion-ai-rma-tracker/",
+    "https://ziontechgroup.com/zion-ai-agent-marketplace/",
+    "https://ziontechgroup.com/zion-app-network/",
+    "https://ziontechgroup.com/en/plans/",
+    "https://ziontechgroup.com/discovery/",
+    "https://ziontechgroup.com/"
+  ];
+  const recoveryRoot = 'https://ziontechgroup.com/rto-rpo-planner/';
+  for (const [lang,file] of Object.entries(localeFiles)) {
+    const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
+    const expected = original.map(href => href === recoveryRoot && lang !== 'en'
+      ? href + file + '#planner-title' : href);
+    assert.deepEqual([...html.matchAll(/<a href="(https:[^"]+)"/g)].map(match=>match[1]), expected, lang);
+    const suffix = lang === 'en' ? '"' : file + '#planner-title" hreflang="' + lang + '"';
+    assert.ok(html.includes('<a href="' + recoveryRoot + suffix), lang);
+  }
+});

@@ -6,6 +6,8 @@ const data = JSON.parse(readFileSync(new URL('../locales.json',import.meta.url),
 const home = 'https://ziontechgroup.com/cloud-cost-estimator/';
 const suffix = key => key === 'en' ? '' : 'index-' + key.toLowerCase() + '.html';
 const langs = Object.keys(data);
+const recoveryHome = 'https://ziontechgroup.com/rto-rpo-planner/';
+const recoveryUrl = lang => recoveryHome + (lang === 'en' ? '' : suffix(lang) + '#planner-title');
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
 for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
@@ -23,6 +25,13 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => {
       const url = route.request().url();
+      const recovery = langs.find(lang => url === recoveryUrl(lang).split('#')[0]);
+      if (recovery && route.request().method() === 'GET') {
+        // The recovery planner belongs to its own release. Stub only this known
+        // route and heading; Chromium must follow the actual native anchor.
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+recovery+'"><main><h1 id="planner-title" tabindex="-1">Recovery planner fixture</h1></main></html>'});
+      }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
       if (!details || route.request().method() !== 'GET') return route.abort();
@@ -63,7 +72,21 @@ try {
       assert.equal(await page.locator(':focus').getAttribute('id'),'estimator-title');
       assert.deepEqual(errors,[]);
       assert.ok(requests.every(([method,url])=>method==='GET'&&url.startsWith(home)));
-      console.log(lang+' '+width+'px: four commitments with matching amounts, keyboard, native locale focus, and no submission');
+      const links = page.locator('.net ul a');
+      const planner = links.nth(4);
+      const expected = recoveryUrl(next);
+      assert.equal(await links.count(),7);
+      assert.equal(await planner.getAttribute('href'),expected);
+      assert.equal(await planner.getAttribute('hreflang'),next === 'en' ? null : next);
+      await links.nth(3).press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),expected);
+      await Promise.all([page.waitForURL(expected),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      if (next !== 'en') assert.equal(await page.locator(':focus').getAttribute('id'),'planner-title');
+      assert.deepEqual(errors,[]);
+      assert.equal(requests.filter(([method,url])=>method==='GET'&&url===expected.split('#')[0]).length,1);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===expected.split('#')[0])));
+      console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery route verified');
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }

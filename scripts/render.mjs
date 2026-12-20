@@ -45,8 +45,11 @@ function render(lang, x) {
     ...net.map((url, i) => {
       const localizedPlanner = url === '/rto-rpo-planner/' && lang !== 'en';
       const localizedGreen = url === '/green-cloud-picker/' && lang !== 'en';
-      const href = hub + url + (localizedPlanner || localizedGreen ? slug(lang) : '') + (localizedPlanner ? '#planner-title' : '');
-      const props = localizedPlanner || localizedGreen ? ' hreflang="' + lang + '"' : '';
+      const localizedLlm = url === '/llm-cost-optimizer/' && lang !== 'en';
+      const localized = localizedPlanner || localizedGreen || localizedLlm;
+      const fragment = localizedPlanner ? '#planner-title' : localizedLlm ? '#cost-comparison' : '';
+      const href = hub + url + (localized ? slug(lang) : '') + fragment;
+      const props = localized ? ' hreflang="' + lang + '"' : '';
       return '<li>' + a(href, x.netLinks[i], props) + '</li>';
     }),
     '</ul><p>' + esc(x.contact) + ' ' + a(hub + '/contact/', x.talk) + '</p></section>',

@@ -10,6 +10,8 @@ const greenHome = 'https://ziontechgroup.com/green-cloud-picker/';
 const greenUrl = lang => greenHome + suffix(lang);
 const recoveryHome = 'https://ziontechgroup.com/rto-rpo-planner/';
 const recoveryUrl = lang => recoveryHome + (lang === 'en' ? '' : suffix(lang) + '#planner-title');
+const llmHome = 'https://ziontechgroup.com/llm-cost-optimizer/';
+const llmUrl = lang => llmHome + (lang === 'en' ? '' : suffix(lang) + '#cost-comparison');
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
 for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
@@ -40,6 +42,12 @@ try {
         // a focus fragment or tabindex that the deployed app does not have.
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+green+'"><main><h1>Green Cloud Picker fixture</h1></main></html>'});
+      }
+      const llm = langs.find(lang => url === llmUrl(lang).split('#')[0]);
+      if (llm && route.request().method() === 'GET') {
+        // The separate app publishes this native keyboard destination in every locale.
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+llm+'"><main><h1>LLM Cost Optimizer fixture</h1><h2 id="cost-comparison" tabindex="-1">Compare</h2></main></html>'});
       }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
@@ -108,7 +116,21 @@ try {
       assert.equal(requests.filter(([method,url])=>method==='GET'&&url===expectedGreen).length,1);
       assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===expected.split('#')[0]||url===expectedGreen)));
       assert.deepEqual(errors,[]);
-      console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery and Green routes verified');
+      await page.goto(home+suffix(next)+'#estimator-title');
+      const llm = links.nth(2);
+      const expectedLlm = llmUrl(next);
+      assert.equal(await llm.getAttribute('href'),expectedLlm);
+      assert.equal(await llm.getAttribute('hreflang'),next === 'en' ? null : next);
+      await links.nth(1).press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),expectedLlm);
+      await Promise.all([page.waitForURL(expectedLlm),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      if (next !== 'en') await page.locator('#cost-comparison:focus').waitFor({state:'visible'});
+      assert.equal(requests.filter(([method,url])=>method==='GET'&&url===expectedLlm.split('#')[0]).length,1);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||
+        url===expected.split('#')[0]||url===expectedGreen||url===expectedLlm.split('#')[0])));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery, Green and LLM routes verified');
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }

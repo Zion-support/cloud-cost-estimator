@@ -6,6 +6,8 @@ const data = JSON.parse(readFileSync(new URL('../locales.json',import.meta.url),
 const home = 'https://ziontechgroup.com/cloud-cost-estimator/';
 const suffix = key => key === 'en' ? '' : 'index-' + key.toLowerCase() + '.html';
 const langs = Object.keys(data);
+const greenHome = 'https://ziontechgroup.com/green-cloud-picker/';
+const greenUrl = lang => greenHome + suffix(lang);
 const recoveryHome = 'https://ziontechgroup.com/rto-rpo-planner/';
 const recoveryUrl = lang => recoveryHome + (lang === 'en' ? '' : suffix(lang) + '#planner-title');
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
@@ -31,6 +33,13 @@ try {
         // route and heading; Chromium must follow the actual native anchor.
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+recovery+'"><main><h1 id="planner-title" tabindex="-1">Recovery planner fixture</h1></main></html>'});
+      }
+      const green = langs.find(lang => url === greenUrl(lang));
+      if (green && route.request().method() === 'GET') {
+        // Only resolve the published Green routes; the fixture must not invent
+        // a focus fragment or tabindex that the deployed app does not have.
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+green+'"><main><h1>Green Cloud Picker fixture</h1></main></html>'});
       }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
@@ -86,7 +95,20 @@ try {
       assert.deepEqual(errors,[]);
       assert.equal(requests.filter(([method,url])=>method==='GET'&&url===expected.split('#')[0]).length,1);
       assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===expected.split('#')[0])));
-      console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery route verified');
+      await page.goto(home+suffix(next)+'#estimator-title');
+      const green = links.nth(1);
+      const expectedGreen = greenUrl(next);
+      assert.equal(await green.getAttribute('href'),expectedGreen);
+      assert.equal(await green.getAttribute('hreflang'),next === 'en' ? null : next);
+      await links.nth(0).press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),expectedGreen);
+      await Promise.all([page.waitForURL(expectedGreen),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      assert.equal(await page.locator('h1').getAttribute('tabindex'),null);
+      assert.equal(requests.filter(([method,url])=>method==='GET'&&url===expectedGreen).length,1);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===expected.split('#')[0]||url===expectedGreen)));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery and Green routes verified');
     } finally { await page.close(); }
   }
 } finally { await browser.close(); }

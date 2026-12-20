@@ -1,0 +1,282 @@
+{
+  "en": {
+    "name": "English",
+    "heading": "Cloud Cost Estimator",
+    "description": "Compare monthly compute costs across cloud VM, container and serverless options.",
+    "intro": "Rough monthly cost of the same workload across deployment models. Illustrative on-demand pricing. Free tool by",
+    "languages": "Calculator language",
+    "labels": [
+      "vCPUs needed",
+      "RAM (GB)",
+      "Hours/month running (730 = always on)",
+      "Commitment"
+    ],
+    "options": [
+      "On-demand",
+      "1-year savings plan (~-28%)",
+      "3-year reserved (~-45%)",
+      "Spot/preemptible (~-65%)"
+    ],
+    "estimate": "Estimate",
+    "net": "Zion AI Apps Network",
+    "netLinks": [
+      "Zion Tech Group — Main Hub",
+      "Green Cloud Picker",
+      "LLM Cost Optimizer",
+      "AI Vendor Comparator",
+      "RTO/RPO Planner",
+      "AI ROI Calculator",
+      "Zion Cloud Services"
+    ],
+    "contact": "Want a real FinOps review with rightsizing?",
+    "talk": "Talk to Zion →",
+    "baseline": "Illustrative pricing in USD (~$0.034/vCPU-h + $0.0045/GB-h baseline)",
+    "part": "Part of the Zion App Network",
+    "explore": "Explore more free AI & IT ops tools:",
+    "lowerLinks": [
+      "AI Quote Builder",
+      "AI Ticket Triage",
+      "Spare Parts Matcher",
+      "Field Dispatch Optimizer",
+      "RMA Tracker",
+      "Agent Marketplace",
+      "Apps Directory",
+      "Plans & Pricing",
+      "Free Discovery"
+    ],
+    "result": [
+      "Model",
+      "Est. monthly",
+      "VM / bare instances",
+      "Managed Kubernetes",
+      "Serverless containers",
+      "Functions (FaaS, bursty)",
+      "← cheapest",
+      "Always-on steady load → VMs with commitments win. Spiky/event-driven → serverless wins."
+    ]
+  },
+  "pt-BR": {
+    "name": "Português (Brasil)",
+    "heading": "Estimador de custo de nuvem",
+    "description": "Compare custos mensais de computação em máquinas virtuais, contêineres e opções sem servidor.",
+    "intro": "Estime o custo mensal da mesma carga de trabalho em diferentes modelos de implantação. Os preços sob demanda são ilustrativos. Ferramenta gratuita da",
+    "languages": "Idioma do estimador",
+    "labels": [
+      "vCPUs necessárias",
+      "Memória RAM (GB)",
+      "Horas de execução por mês (730 = operação contínua)",
+      "Modalidade de contratação"
+    ],
+    "options": [
+      "Sob demanda",
+      "Plano de economia de 1 ano (~−28%)",
+      "Reserva de 3 anos (~−45%)",
+      "Spot/instância preemptiva (~−65%)"
+    ],
+    "estimate": "Estimar",
+    "net": "Rede de apps de IA da Zion",
+    "netLinks": [
+      "Zion Tech Group: portal principal",
+      "Seletor de nuvem sustentável",
+      "Otimizador de custo de LLM",
+      "Comparador de fornecedores de IA",
+      "Planejador de RTO/RPO",
+      "Calculadora de ROI de IA",
+      "Serviços de nuvem da Zion"
+    ],
+    "contact": "Quer uma análise FinOps para dimensionar os recursos de acordo com o uso?",
+    "talk": "Fale com a Zion →",
+    "baseline": "Preços ilustrativos em dólares americanos (referência: cerca de US$ 0,034 por vCPU-hora + US$ 0,0045 por GB-hora)",
+    "part": "Parte da rede de apps da Zion",
+    "explore": "Explore mais ferramentas gratuitas de IA e operações de TI:",
+    "lowerLinks": [
+      "Gerador de cotações com IA",
+      "Triagem de chamados com IA",
+      "Comparador de peças de reposição",
+      "Otimizador de atendimento em campo",
+      "Controle de devoluções (RMA)",
+      "Marketplace de agentes",
+      "Diretório de apps",
+      "Planos e preços",
+      "Discovery gratuito"
+    ],
+    "result": [
+      "Modelo",
+      "Estimativa mensal",
+      "VMs / instâncias sem orquestração",
+      "Kubernetes gerenciado",
+      "Contêineres sem servidor",
+      "Funções (FaaS, carga intermitente)",
+      "← menor custo",
+      "Para cargas contínuas e estáveis, VMs com compromisso de uso tendem a custar menos. Para picos ou tarefas acionadas por eventos, opções sem servidor tendem a custar menos."
+    ]
+  },
+  "es": {
+    "name": "Español",
+    "heading": "Estimador de costes en la nube",
+    "description": "Compara costes mensuales de cómputo en máquinas virtuales, contenedores y opciones sin servidor.",
+    "intro": "Estima el coste mensual de la misma carga de trabajo en distintos modelos de despliegue. Los precios bajo demanda son ilustrativos. Herramienta gratuita de",
+    "languages": "Idioma del estimador",
+    "labels": [
+      "vCPU necesarias",
+      "Memoria RAM (GB)",
+      "Horas de ejecución al mes (730 = ejecución continua)",
+      "Modalidad de contratación"
+    ],
+    "options": [
+      "Bajo demanda",
+      "Plan de ahorro de 1 año (~−28 %)",
+      "Reserva de 3 años (~−45 %)",
+      "Spot/instancia interrumpible (~−65 %)"
+    ],
+    "estimate": "Estimar",
+    "net": "Red de aplicaciones de IA de Zion",
+    "netLinks": [
+      "Zion Tech Group: portal principal",
+      "Selector de nube sostenible",
+      "Optimizador de costes de LLM",
+      "Comparador de proveedores de IA",
+      "Planificador de RTO/RPO",
+      "Calculadora de ROI de IA",
+      "Servicios de nube de Zion"
+    ],
+    "contact": "¿Quieres una revisión FinOps para ajustar los recursos al uso real?",
+    "talk": "Habla con Zion →",
+    "baseline": "Precios ilustrativos en dólares estadounidenses (referencia: unos 0,034 USD por vCPU-hora + 0,0045 USD por GB-hora)",
+    "part": "Parte de la red de aplicaciones de Zion",
+    "explore": "Explora más herramientas gratuitas de IA y operaciones de TI:",
+    "lowerLinks": [
+      "Generador de presupuestos con IA",
+      "Clasificación de solicitudes con IA",
+      "Buscador de repuestos",
+      "Optimizador de asistencia en campo",
+      "Seguimiento de devoluciones (RMA)",
+      "Mercado de agentes",
+      "Directorio de aplicaciones",
+      "Planes y precios",
+      "Discovery gratuito"
+    ],
+    "result": [
+      "Modelo",
+      "Estimación mensual",
+      "VM / instancias sin orquestación",
+      "Kubernetes gestionado",
+      "Contenedores sin servidor",
+      "Funciones (FaaS, carga intermitente)",
+      "← menor coste",
+      "Para cargas estables y continuas, las VM con compromiso de uso suelen costar menos. Para picos o tareas basadas en eventos, las opciones sin servidor suelen costar menos."
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "heading": "Estimateur de coûts cloud",
+    "description": "Comparez les coûts mensuels de calcul sur machines virtuelles, conteneurs et solutions sans serveur.",
+    "intro": "Estimez le coût mensuel d’une même charge de travail selon le modèle de déploiement. Les tarifs à la demande sont donnés à titre indicatif. Outil gratuit de",
+    "languages": "Langue de l’estimateur",
+    "labels": [
+      "Nombre de vCPU nécessaires",
+      "Mémoire RAM (Go)",
+      "Heures de fonctionnement par mois (730 = fonctionnement continu)",
+      "Type d’engagement"
+    ],
+    "options": [
+      "À la demande",
+      "Plan d’économies sur 1 an (~−28 %)",
+      "Réservation sur 3 ans (~−45 %)",
+      "Spot / instance interruptible (~−65 %)"
+    ],
+    "estimate": "Estimer",
+    "net": "Réseau d’applications d’IA Zion",
+    "netLinks": [
+      "Zion Tech Group : portail principal",
+      "Sélecteur de cloud durable",
+      "Optimiseur de coûts LLM",
+      "Comparateur de fournisseurs d’IA",
+      "Planificateur RTO/RPO",
+      "Calculateur de ROI de l’IA",
+      "Services cloud de Zion"
+    ],
+    "contact": "Vous souhaitez une analyse FinOps pour adapter les ressources à l’usage réel ?",
+    "talk": "Contactez Zion →",
+    "baseline": "Tarifs indicatifs en dollars américains (référence : environ 0,034 USD par vCPU-heure + 0,0045 USD par Go-heure)",
+    "part": "Fait partie du réseau d’applications Zion",
+    "explore": "Découvrez d’autres outils gratuits pour l’IA et les opérations informatiques :",
+    "lowerLinks": [
+      "Générateur de devis avec IA",
+      "Triage des tickets avec IA",
+      "Recherche de pièces de rechange",
+      "Optimiseur des interventions sur site",
+      "Suivi des retours (RMA)",
+      "Place de marché des agents",
+      "Annuaire d’applications",
+      "Offres et tarifs",
+      "Discovery gratuit"
+    ],
+    "result": [
+      "Modèle",
+      "Estimation mensuelle",
+      "VM / instances sans orchestration",
+      "Kubernetes géré",
+      "Conteneurs sans serveur",
+      "Fonctions (FaaS, charge intermittente)",
+      "← coût le plus bas",
+      "Pour les charges stables et continues, les VM avec engagement coûtent généralement moins cher. Pour les pics ou les tâches déclenchées par des événements, les solutions sans serveur coûtent généralement moins cher."
+    ]
+  },
+  "de": {
+    "name": "Deutsch",
+    "heading": "Cloud-Kostenschätzer",
+    "description": "Vergleichen Sie monatliche Rechenkosten für virtuelle Maschinen, Container und serverlose Optionen.",
+    "intro": "Schätzen Sie die Monatskosten derselben Arbeitslast für verschiedene Bereitstellungsmodelle. Die On-Demand-Preise dienen als Beispiel. Kostenloses Werkzeug von",
+    "languages": "Sprache des Kostenschätzers",
+    "labels": [
+      "Benötigte vCPUs",
+      "Arbeitsspeicher (GB)",
+      "Betriebsstunden pro Monat (730 = Dauerbetrieb)",
+      "Vertragsoption"
+    ],
+    "options": [
+      "On-Demand",
+      "Sparplan für 1 Jahr (~−28 %)",
+      "Reservierung für 3 Jahre (~−45 %)",
+      "Spot / unterbrechbare Instanz (~−65 %)"
+    ],
+    "estimate": "Kosten schätzen",
+    "net": "Zion-Netzwerk für KI-Anwendungen",
+    "netLinks": [
+      "Zion Tech Group: Hauptportal",
+      "Auswahlhilfe für nachhaltige Cloud-Angebote",
+      "LLM-Kostenoptimierer",
+      "Vergleich von KI-Anbietern",
+      "RTO/RPO-Planer",
+      "ROI-Rechner für KI",
+      "Cloud-Dienste von Zion"
+    ],
+    "contact": "Möchten Sie die Ressourcen in einer FinOps-Analyse an die tatsächliche Auslastung anpassen?",
+    "talk": "Zion kontaktieren →",
+    "baseline": "Beispielpreise in US-Dollar (Richtwert: ca. 0,034 USD pro vCPU-Stunde + 0,0045 USD pro GB-Stunde)",
+    "part": "Teil des Zion-App-Netzwerks",
+    "explore": "Entdecken Sie weitere kostenlose Werkzeuge für KI und IT-Betrieb:",
+    "lowerLinks": [
+      "Angebotserstellung mit KI",
+      "Ticket-Triage mit KI",
+      "Ersatzteilsuche",
+      "Optimierung von Außendiensteinsätzen",
+      "Rücksendungsverfolgung (RMA)",
+      "Agentenmarktplatz",
+      "App-Verzeichnis",
+      "Tarife und Preise",
+      "Kostenloses Discovery"
+    ],
+    "result": [
+      "Modell",
+      "Geschätzte Monatskosten",
+      "VMs / Instanzen ohne Orchestrierung",
+      "Verwaltetes Kubernetes",
+      "Serverlose Container",
+      "Funktionen (FaaS, schwankende Last)",
+      "← niedrigste Kosten",
+      "Bei gleichmäßiger Dauerlast sind VMs mit Nutzungsbindung meist günstiger. Bei Lastspitzen oder ereignisgesteuerten Aufgaben sind serverlose Optionen meist günstiger."
+    ]
+  }
+}

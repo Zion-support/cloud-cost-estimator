@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const data = JSON.parse(readFileSync(new URL('../locales.json',import.meta.url),'utf8'));
+const home = 'https://ziontechgroup.com/cloud-cost-estimator/';
+const suffix = key => key === 'en' ? '' : 'index-' + key.toLowerCase() + '.html';
+const langs = Object.keys(data);
+const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
+for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
+const pages = new Map([...mime].map(([key,type]) => [key,{
+  type, text: readFileSync(new URL('../'+key,import.meta.url),'utf8'),
+}]));
+const exact = [['1',[234,304,340,22336]],['0.72',[168,219,245,22336]],['0.55',[128,167,187,22336]],['0.35',[82,106,119,22336]]];
+
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
+try {
+  for (const width of [390,1366]) for (const lang of langs) {
+    const page = await browser.newPage({viewport:{width,height:720}});
+    const requests = [];
+    const errors = [];
+    page.on('request', q => requests.push([q.method(),q.url()]));
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+      const url = route.request().url();
+      const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
+      const details = pages.get(file);
+      if (!details || route.request().method() !== 'GET') return route.abort();
+      return route.fulfill({contentType:details.type+';charset=utf-8',body:details.text});
+    });
+    try {
+      const next = langs[(langs.indexOf(lang) + 1) % langs.length];
+      const response = await page.goto(home+suffix(lang)+'#estimator-title');
+      assert.equal(response.status(),200);
+      const x=data[lang];
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.title(), x.heading+' | Zion Tech Group');
+      assert.equal(await page.locator('meta[name=description]').getAttribute('content'), x.description);
+      assert.equal(await page.locator('nav[aria-label]').getAttribute('aria-label'), x.languages);
+      assert.equal(await page.locator(':focus').getAttribute('id'),'estimator-title');
+      assert.equal(await page.locator('nav [aria-current=page]').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('nav a[hreflang]').count(),5);
+      assert.equal(await page.locator('form').count(),0);
+      assert.equal(await page.locator('#res').getAttribute('role'),'status');
+      for (let i=0;i<4;i++) assert.equal(await page.getByLabel(x.labels[i],{exact:true}).count(),1);
+      assert.deepEqual(await page.locator('select option').allTextContents(), x.options);
+      for (const [value,nums] of exact) {
+        await page.getByLabel(x.labels[3],{exact:true}).selectOption(value);
+        await page.locator('#c').press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),'estimate');
+        await page.keyboard.press('Enter');
+        await page.locator('#res tbody tr').first().waitFor({state:'visible'});
+        assert.deepEqual(await page.locator('#res th').allTextContents(),x.result.slice(0,2));
+        assert.equal(await page.locator('#res tr b').innerText(),x.result[6]);
+        assert.equal(await page.locator('#res p').innerText(),x.result[7]);
+        const currency = new Intl.NumberFormat(lang,{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0});
+        assert.deepEqual(await page.locator('#res tbody tr td:nth-child(2)').allTextContents(),nums.map(n=>currency.format(n)));
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
+      }
+      const nav = page.locator('nav a[hreflang="'+next+'"]');
+      await Promise.all([page.waitForURL(home+suffix(next)+'#estimator-title'),nav.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      assert.equal(await page.locator(':focus').getAttribute('id'),'estimator-title');
+      assert.deepEqual(errors,[]);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&url.startsWith(home)));
+      console.log(lang+' '+width+'px: four commitments with matching amounts, keyboard, native locale focus, and no submission');
+    } finally { await page.close(); }
+  }
+} finally { await browser.close(); }

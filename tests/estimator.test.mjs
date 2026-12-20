@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { estimateRows } from '../estimator.mjs';
+
+const data = JSON.parse(readFileSync(new URL('../locales.json', import.meta.url), 'utf8'));
+const localeFiles = {
+  en: 'index.html', 'pt-BR': 'index-pt-br.html', es: 'index-es.html', fr: 'index-fr.html', de: 'index-de.html',
+};
+
+test('live example keeps the same amounts and models under all commitments', () => {
+  const exact = [
+    [1, [234,304,340,22336]], [0.72,[168,219,245,22336]],
+    [0.55,[128,167,187,22336]], [0.35,[82,106,119,22336]],
+  ];
+  for (const [commitment, expected] of exact) {
+    const rows = estimateRows(8, 32, 730, commitment);
+    assert.deepEqual(rows.map(row => row.model), [2,0,1,3]);
+    assert.deepEqual(rows.map(row => Number(row.cost.toFixed(0))), expected);
+  }
+  assert.deepEqual(estimateRows(0, 0, 0, 1).map(row => [row.model,row.cost]), [[0,0],[1,0],[2,5],[3,8]]);
+  const rows=estimateRows(2, 4, 100, 1);
+  assert.deepEqual(rows.map(row => [row.model,Number(row.cost.toFixed(0))]), [[0,9],[1,10],[2,12],[3,96]]);
+});
+
+test('five independent pages keep all controls/defaults without a form', () => {
+  assert.deepEqual(Object.keys(data), Object.keys(localeFiles));
+  for (const [lang,file] of Object.entries(localeFiles)) {
+    const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
+    const x=data[lang];
+    assert.ok(html.includes('<html lang="'+lang+'">'));
+    assert.ok(html.includes('<title>'+x.heading+' | Zion Tech Group</title>'));
+    assert.equal((html.match(/rel="alternate" hreflang=/g) || []).length, 6);
+    assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
+    assert.equal((html.match(/<form\b/g) || []).length, 0);
+    assert.equal((html.match(/<label for=/g) || []).length, 4);
+    for (const [id,value] of [['v','8'],['m','32'],['h','730']]) {
+      assert.ok(html.includes('<input id="'+id+'" type="number" value="'+value+'">'));
+    }
+    assert.equal(x.labels.length,4);
+    assert.equal(x.options.length,4);
+    assert.equal(x.result.length,8);
+    assert.equal(x.netLinks.length,7);
+    assert.equal(x.lowerLinks.length,9);
+    assert.ok(Object.values(x).flat().every(v => typeof v==='string' && v.trim()));
+  }
+  for (const field of ['heading','description','intro','languages','contact','baseline']) {
+    assert.equal(new Set(Object.values(data).map(copy => copy[field])).size, 5, field);
+  }
+});

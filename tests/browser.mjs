@@ -16,6 +16,9 @@ const localeCode = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'};
 const network = 'https://ziontechgroup.com/zion-app-network/';
 const finderUrl = lang => network+'projects-'+localeCode[lang]+'.html#p-cloud-cost-estimator';
 const directoryUrl = lang => network+'directory-'+localeCode[lang]+'.html';
+const readinessUrl = lang => 'https://ziontechgroup.com/ai-readiness-assessment/' + suffix(lang);
+const discoveryPath = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+const discoveryUrl = lang => 'https://ziontechgroup.com' + discoveryPath[lang];
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
 for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
@@ -60,6 +63,16 @@ try {
       if (url === directoryUrl(lang) && route.request().method()==='GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Directory fixture</h1><a id="return-estimator" href="'+home+suffix(lang)+'#estimator-title">Estimator fixture</a></main></html>'});
+      }
+      if (url === readinessUrl(lang) && route.request().method()==='GET') {
+        // Match the observed entry: the original readiness English link has no fragment.
+        const next = home+suffix(lang)+(lang==='en'?'':'#estimator-title');
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+lang+'"><main><h1>Readiness entry fixture</h1><a id="cloud-from-readiness" href="'+next+'">Estimate monthly cost</a></main></html>'});
+      }
+      if (url === discoveryUrl(lang) && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Discovery destination fixture</h1></main></html>'});
       }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
@@ -166,6 +179,32 @@ try {
         (url.startsWith(home)||url===expectedDirectory||url===finder.split('#')[0])));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: native Finder → Estimator → matching Directory');
+      const requestsBeforeDiscovery = requests.length;
+      const readiness = readinessUrl(lang);
+      const discovery = discoveryUrl(lang);
+      const plansUrl = 'https://ziontechgroup.com/en/plans/';
+      await page.goto(readiness);
+      await page.keyboard.press('Tab');
+      const fromReadiness = page.locator('#cloud-from-readiness:focus');
+      const entryUrl = lang==='en'?home:estimator;
+      assert.equal(await fromReadiness.getAttribute('href'),entryUrl);
+      await Promise.all([page.waitForURL(entryUrl),fromReadiness.press('Enter')]);
+      if (lang!=='en') await page.locator('#estimator-title:focus').waitFor();
+      const plans = page.getByRole('link',{name:x.lowerLinks[7],exact:true});
+      const discoveryLink = page.getByRole('link',{name:x.lowerLinks[8],exact:true});
+      assert.equal(await plans.getAttribute('href'),plansUrl);
+      assert.equal(await discoveryLink.getAttribute('href'),discovery);
+      assert.equal(await discoveryLink.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
+      await plans.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),discovery);
+      await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery);
+      assert.ok(requests.slice(requestsBeforeDiscovery).every(([method,url])=>method==='GET'&&
+        (url.startsWith(home)||url===readiness||url===discovery)));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: native Readiness → Estimator → matching Discovery fixture');
+
 
     } finally { await page.close(); }
   }

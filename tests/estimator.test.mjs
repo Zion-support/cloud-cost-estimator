@@ -49,7 +49,7 @@ test('five independent pages keep all controls/defaults without a form', () => {
   }
 });
 
-test('the original 20 app links retain order, with verified recovery, Green picker, LLM and Directory targets', () => {
+test('the original 20 app links retain order, with verified recovery, Green picker, LLM, Directory and Discovery targets', () => {
   const original = [
     "https://ziontechgroup.com",
     "https://ziontechgroup.com",
@@ -77,10 +77,14 @@ test('the original 20 app links retain order, with verified recovery, Green pick
   const llmRoot = 'https://ziontechgroup.com/llm-cost-optimizer/';
   const directoryRoot = 'https://ziontechgroup.com/zion-app-network/';
   const directoryFiles = {'en':'directory-en.html','pt-BR':'directory-pt.html','es':'directory-es.html','fr':'directory-fr.html','de':'directory-de.html'};
+  const discoveryRoot = 'https://ziontechgroup.com/discovery/';
+  const discoveryPaths = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+  const discoveryTarget = lang => 'https://ziontechgroup.com'+discoveryPaths[lang];
   for (const [lang,file] of Object.entries(localeFiles)) {
     const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
     const expected = original.map(href => {
       if (href === directoryRoot) return directoryRoot + directoryFiles[lang];
+      if (href === discoveryRoot) return discoveryTarget(lang);
       if (lang === 'en') return href;
       if (href === recoveryRoot) return href + file + '#planner-title';
       if (href === greenRoot) return href + file;
@@ -95,5 +99,7 @@ test('the original 20 app links retain order, with verified recovery, Green pick
     const llmSuffix = lang === 'en' ? '"' : file + '#cost-comparison" hreflang="' + lang + '"';
     assert.ok(html.includes('<a href="' + llmRoot + llmSuffix), lang);
     assert.ok(html.includes('<a href="' + directoryRoot + directoryFiles[lang] + '" style="color:#4da6ff;text-decoration:none" hreflang="' + lang + '"'), lang);
+    const discoveryAttrs = ' style="color:#4da6ff"' + (lang==='pt-BR'?'':' hreflang="'+lang+'"');
+    assert.ok(html.includes('<a href="'+discoveryTarget(lang)+'"'+discoveryAttrs+'>'),lang);
   }
 });

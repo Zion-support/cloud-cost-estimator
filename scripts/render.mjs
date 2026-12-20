@@ -65,7 +65,8 @@ function render(lang, x) {
     }).join(' · ') + '</p>',
     '<p style="margin-top:14px">' + [
       a(hub + lower[7], x.lowerLinks[7], ' style="color:#4da6ff"'),
-      a(hub + lower[8], x.lowerLinks[8], ' style="color:#4da6ff"'),
+      a(hub + (lang === 'pt-BR' ? '' : '/' + lang) + lower[8], x.lowerLinks[8],
+        ' style="color:#4da6ff"' + (lang === 'pt-BR' ? '' : ' hreflang="' + lang + '"')),
       a(hub + '/', 'ziontechgroup.com'),
     ].join(' · ') + '</p></section>',
     '<script type="application/json" id="result-copy">' + JSON.stringify(x.result).replace(/</g, '\\u003c') + '</script>',

@@ -19,6 +19,8 @@ const directoryUrl = lang => network+'directory-'+localeCode[lang]+'.html';
 const readinessUrl = lang => 'https://ziontechgroup.com/ai-readiness-assessment/' + suffix(lang);
 const discoveryPath = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
 const discoveryUrl = lang => 'https://ziontechgroup.com' + discoveryPath[lang];
+const plansUrlFor = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
+const plansLang = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
 const mime = new Map([['estimator.css','text/css'],['estimator.mjs','text/javascript']]);
 for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
@@ -69,6 +71,10 @@ try {
         const next = home+suffix(lang)+(lang==='en'?'':'#estimator-title');
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+lang+'"><main><h1>Readiness entry fixture</h1><a id="cloud-from-readiness" href="'+next+'">Estimate monthly cost</a></main></html>'});
+      }
+      if (url === plansUrlFor(lang) && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+plansLang(lang)+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Plans fixture</h1></main></html>'});
       }
       if (url === discoveryUrl(lang) && route.request().method()==='GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
@@ -182,7 +188,7 @@ try {
       const requestsBeforeDiscovery = requests.length;
       const readiness = readinessUrl(lang);
       const discovery = discoveryUrl(lang);
-      const plansUrl = 'https://ziontechgroup.com/en/plans/';
+      const plansUrl = plansUrlFor(lang);
       await page.goto(readiness);
       await page.keyboard.press('Tab');
       const fromReadiness = page.locator('#cloud-from-readiness:focus');
@@ -193,6 +199,9 @@ try {
       const plans = page.getByRole('link',{name:x.lowerLinks[7],exact:true});
       const discoveryLink = page.getByRole('link',{name:x.lowerLinks[8],exact:true});
       assert.equal(await plans.getAttribute('href'),plansUrl);
+      assert.equal(await plans.getAttribute('hreflang'),lang==='en'?null:plansLang(lang));
+      const planLabels = {en:'Plans & Pricing','pt-BR':'Planos e preços',es:'Planes y precios (en inglés)',fr:'Offres et tarifs (en anglais)',de:'Tarife und Preise (auf Englisch)'};
+      assert.equal(await plans.innerText(),planLabels[lang]);
       assert.equal(await discoveryLink.getAttribute('href'),discovery);
       assert.equal(await discoveryLink.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
       await plans.press('Tab');
@@ -204,6 +213,16 @@ try {
         (url.startsWith(home)||url===readiness||url===discovery)));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: native Readiness → Estimator → matching Discovery fixture');
+      const requestsBeforePlans = requests.length;
+      await page.goto(entryUrl);
+      await plans.press('Enter');
+      await page.waitForURL(plansUrl);
+      assert.equal(await page.locator('html').getAttribute('lang'),plansLang(lang));
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),plansUrl);
+      assert.ok(requests.slice(requestsBeforePlans).every(([method,url])=>method==='GET' &&
+        (url.startsWith(home)||url===plansUrl)));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: keyboard Plans link and destination language verified');
 
 
     } finally { await page.close(); }

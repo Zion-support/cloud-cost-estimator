@@ -64,7 +64,9 @@ function render(lang, x) {
       return a(hub + href, x.lowerLinks[i], attrs);
     }).join(' · ') + '</p>',
     '<p style="margin-top:14px">' + [
-      a(hub + lower[7], x.lowerLinks[7], ' style="color:#4da6ff"'),
+      // Plans are published in English and Brazilian Portuguese only.
+      a(hub + (lang === 'pt-BR' ? '/plans/' : lower[7]), x.lowerLinks[7],
+        ' style="color:#4da6ff"' + (lang === 'en' ? '' : ' hreflang="' + (lang === 'pt-BR' ? lang : 'en') + '"')),
       a(hub + (lang === 'pt-BR' ? '' : '/' + lang) + lower[8], x.lowerLinks[8],
         ' style="color:#4da6ff"' + (lang === 'pt-BR' ? '' : ' hreflang="' + lang + '"')),
       a(hub + '/', 'ziontechgroup.com'),

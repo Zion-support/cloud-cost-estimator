@@ -49,7 +49,7 @@ test('five independent pages keep all controls/defaults without a form', () => {
   }
 });
 
-test('the original 20 app links retain order, with verified recovery, Green picker, LLM, Directory and Discovery targets', () => {
+test('the original 20 app links retain order, with verified recovery, Green picker, LLM, Vendor Comparator, Directory and Discovery targets', () => {
   const original = [
     "https://ziontechgroup.com",
     "https://ziontechgroup.com",
@@ -75,6 +75,8 @@ test('the original 20 app links retain order, with verified recovery, Green pick
   const greenRoot = 'https://ziontechgroup.com/green-cloud-picker/';
   const recoveryRoot = 'https://ziontechgroup.com/rto-rpo-planner/';
   const llmRoot = 'https://ziontechgroup.com/llm-cost-optimizer/';
+  const vendorRoot = 'https://ziontechgroup.com/ai-vendor-comparator/';
+  const vendorFolders = {'pt-BR':'pt/',es:'es/',fr:'fr/',de:'de/'};
   const directoryRoot = 'https://ziontechgroup.com/zion-app-network/';
   const directoryFiles = {'en':'directory-en.html','pt-BR':'directory-pt.html','es':'directory-es.html','fr':'directory-fr.html','de':'directory-de.html'};
   const discoveryRoot = 'https://ziontechgroup.com/discovery/';
@@ -90,6 +92,7 @@ test('the original 20 app links retain order, with verified recovery, Green pick
       if (href === recoveryRoot) return href + file + '#planner-title';
       if (href === greenRoot) return href + file;
       if (href === llmRoot) return href + file + '#cost-comparison';
+      if (href === vendorRoot) return href + vendorFolders[lang];
       return href;
     });
     assert.deepEqual([...html.matchAll(/<a href="(https:[^"]+)"/g)].map(match=>match[1]), expected, lang);
@@ -99,6 +102,8 @@ test('the original 20 app links retain order, with verified recovery, Green pick
     assert.ok(html.includes('<a href="' + greenRoot + greenSuffix), lang);
     const llmSuffix = lang === 'en' ? '"' : file + '#cost-comparison" hreflang="' + lang + '"';
     assert.ok(html.includes('<a href="' + llmRoot + llmSuffix), lang);
+    const vendorSuffix = lang === 'en' ? '"' : vendorFolders[lang] + '" hreflang="' + lang + '"';
+    assert.ok(html.includes('<a href="' + vendorRoot + vendorSuffix + '>' + data[lang].netLinks[3] + '</a>'),lang);
     assert.ok(html.includes('<a href="' + directoryRoot + directoryFiles[lang] + '" style="color:#4da6ff;text-decoration:none" hreflang="' + lang + '"'), lang);
     const discoveryAttrs = ' style="color:#4da6ff"' + (lang==='pt-BR'?'':' hreflang="'+lang+'"');
     assert.ok(html.includes('<a href="'+discoveryTarget(lang)+'"'+discoveryAttrs+'>'),lang);

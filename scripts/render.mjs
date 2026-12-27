@@ -46,9 +46,11 @@ function render(lang, x) {
       const localizedPlanner = url === '/rto-rpo-planner/' && lang !== 'en';
       const localizedGreen = url === '/green-cloud-picker/' && lang !== 'en';
       const localizedLlm = url === '/llm-cost-optimizer/' && lang !== 'en';
-      const localized = localizedPlanner || localizedGreen || localizedLlm;
+      const localizedVendor = url === '/ai-vendor-comparator/' && lang !== 'en';
+      const localized = localizedPlanner || localizedGreen || localizedLlm || localizedVendor;
       const fragment = localizedPlanner ? '#planner-title' : localizedLlm ? '#cost-comparison' : '';
-      const href = hub + url + (localized ? slug(lang) : '') + fragment;
+      const localePath = localizedVendor ? (lang === 'pt-BR' ? 'pt' : lang) + '/' : localized ? slug(lang) : '';
+      const href = hub + url + localePath + fragment;
       const props = localized ? ' hreflang="' + lang + '"' : '';
       return '<li>' + a(href, x.netLinks[i], props) + '</li>';
     }),

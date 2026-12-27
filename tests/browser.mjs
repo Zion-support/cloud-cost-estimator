@@ -13,6 +13,8 @@ const recoveryUrl = lang => recoveryHome + (lang === 'en' ? '' : suffix(lang) + 
 const llmHome = 'https://ziontechgroup.com/llm-cost-optimizer/';
 const llmUrl = lang => llmHome + (lang === 'en' ? '' : suffix(lang) + '#cost-comparison');
 const localeCode = {'en':'en','pt-BR':'pt','es':'es','fr':'fr','de':'de'};
+const vendorHome = 'https://ziontechgroup.com/ai-vendor-comparator/';
+const vendorUrl = lang => vendorHome + (lang==='en'?'':localeCode[lang]+'/');
 const network = 'https://ziontechgroup.com/zion-app-network/';
 const finderUrl = lang => network+'projects-'+localeCode[lang]+'.html#p-cloud-cost-estimator';
 const directoryUrl = lang => network+'directory-'+localeCode[lang]+'.html';
@@ -57,6 +59,11 @@ try {
         // The separate app publishes this native keyboard destination in every locale.
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+llm+'"><main><h1>LLM Cost Optimizer fixture</h1><h2 id="cost-comparison" tabindex="-1">Compare</h2></main></html>'});
+      }
+      const vendor = langs.find(lang => url === vendorUrl(lang));
+      if (vendor && route.request().method() === 'GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+vendor+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Vendor comparator fixture</h1></main></html>'});
       }
       if (url === finderUrl(lang).split('#')[0] && route.request().method()==='GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
@@ -162,6 +169,21 @@ try {
         url===expected.split('#')[0]||url===expectedGreen||url===expectedLlm.split('#')[0])));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: four commitments, native locale focus, no submission; '+next+' recovery, Green and LLM routes verified');
+      const requestsBeforeVendor = requests.length;
+      await page.goto(home+suffix(next)+'#estimator-title');
+      const vendor = links.nth(3);
+      const expectedVendor = vendorUrl(next);
+      assert.equal(await vendor.innerText(),data[next].netLinks[3]);
+      assert.equal(await vendor.getAttribute('href'),expectedVendor);
+      assert.equal(await vendor.getAttribute('hreflang'),next==='en'?null:next);
+      await links.nth(2).press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('href'),expectedVendor);
+      await Promise.all([page.waitForURL(expectedVendor),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),expectedVendor);
+      assert.ok(requests.slice(requestsBeforeVendor).every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===expectedVendor)));
+      assert.deepEqual(errors,[]);
+      console.log(next+' '+width+'px: native Vendor Comparator link and destination verified');
       const requestsBeforeFinder = requests.length;
       const finder = finderUrl(lang);
       const expectedDirectory = directoryUrl(lang);

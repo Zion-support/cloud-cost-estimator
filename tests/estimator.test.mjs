@@ -85,6 +85,7 @@ test('the original 20 app links retain order, with verified recovery, Green pick
     const expected = original.map(href => {
       if (href === directoryRoot) return directoryRoot + directoryFiles[lang];
       if (href === discoveryRoot) return discoveryTarget(lang);
+      if (href === 'https://ziontechgroup.com/en/plans/' && lang === 'pt-BR') return 'https://ziontechgroup.com/plans/';
       if (lang === 'en') return href;
       if (href === recoveryRoot) return href + file + '#planner-title';
       if (href === greenRoot) return href + file;
@@ -101,5 +102,20 @@ test('the original 20 app links retain order, with verified recovery, Green pick
     assert.ok(html.includes('<a href="' + directoryRoot + directoryFiles[lang] + '" style="color:#4da6ff;text-decoration:none" hreflang="' + lang + '"'), lang);
     const discoveryAttrs = ' style="color:#4da6ff"' + (lang==='pt-BR'?'':' hreflang="'+lang+'"');
     assert.ok(html.includes('<a href="'+discoveryTarget(lang)+'"'+discoveryAttrs+'>'),lang);
+  }
+});
+
+test('Plans footer links preserve native language or explicitly disclose English', () => {
+  const expected = {
+    en:['/en/plans/', '', 'Plans &amp; Pricing'],
+    'pt-BR':['/plans/', ' hreflang="pt-BR"', 'Planos e preços'],
+    es:['/en/plans/', ' hreflang="en"', 'Planes y precios (en inglés)'],
+    fr:['/en/plans/', ' hreflang="en"', 'Offres et tarifs (en anglais)'],
+    de:['/en/plans/', ' hreflang="en"', 'Tarife und Preise (auf Englisch)']
+  };
+  for(const [lang,file] of Object.entries(localeFiles)) {
+    const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
+    const matches = [...html.matchAll(/<a href="https:\/\/ziontechgroup\.com(\/(?:en\/)?plans\/)" style="color:#4da6ff"([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(matches.map(([,href,attrs,label]) => [href,attrs,label]), [expected[lang]], lang);
   }
 });

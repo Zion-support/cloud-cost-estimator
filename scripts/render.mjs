@@ -18,6 +18,7 @@ const lower = [
 const style = ' style="color:#4da6ff;text-decoration:none"';
 
 function render(lang, x) {
+  const costReview = hub + '/terraform-cost-guard/cost-review' + (lang === 'en' ? '' : '-' + lang.toLowerCase()) + '.html#cost-example';
   const body = [
     '<!doctype html>',
     '<html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -42,6 +43,8 @@ function render(lang, x) {
     ...['1', '0.72', '0.55', '0.35'].map((value, i) => '<option value="' + value + '">' + esc(x.options[i]) + '</option>'),
     '</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">' + esc(x.estimate) + '</button>',
     '<div id="res" role="status" aria-live="polite"></div>',
+    '<p id="hours-comparison">' + esc(x.hoursComparison) + '</p>',
+    '<p>' + a(costReview, x.terraformLink, ' id="terraform-review-link" lang="' + lang + '" hreflang="' + lang + '" aria-describedby="hours-comparison"') + '</p>',
     '<section class="net"><h2>' + esc(x.net) + '</h2><ul>',
     ...net.map((url, i) => {
       const localizedPlanner = url === '/rto-rpo-planner/' && lang !== 'en';

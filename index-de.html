@@ -21,6 +21,7 @@
 </nav>
 <h1 id="estimator-title" tabindex="-1">☁️ Cloud-Kostenschätzer</h1>
 <p style="color:#aab6d0">Schätzen Sie die Monatskosten derselben Arbeitslast für verschiedene Bereitstellungsmodelle. Die On-Demand-Preise dienen als Beispiel. Kostenloses Werkzeug von <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p id="estimate-assumptions">Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen.</p>
 <label for="v">Benötigte vCPUs</label><input id="v" type="number" value="8">
 <label for="m">Arbeitsspeicher (GB)</label><input id="m" type="number" value="32">
 <label for="h">Betriebsstunden pro Monat (730 = Dauerbetrieb)</label><input id="h" type="number" value="730">
@@ -29,7 +30,7 @@
 <option value="0.72">Sparplan für 1 Jahr (~−28 %)</option>
 <option value="0.55">Reservierung für 3 Jahre (~−45 %)</option>
 <option value="0.35">Spot / unterbrechbare Instanz (~−65 %)</option>
-</select><button id="estimate" type="button">Kosten schätzen</button>
+</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">Kosten schätzen</button>
 <div id="res" role="status" aria-live="polite"></div>
 <section class="net"><h2>Zion-Netzwerk für KI-Anwendungen</h2><ul>
 <li><a href="https://ziontechgroup.com">Zion Tech Group: Hauptportal</a></li>
@@ -46,5 +47,5 @@
 <p style="color:#9fb0d0;margin-top:8px">Entdecken Sie weitere kostenlose Werkzeuge für KI und IT-Betrieb:</p>
 <p style="margin-top:10px;font-size:.92rem"><a href="https://ziontechgroup.com/zion-ai-quote-builder/" style="color:#4da6ff;text-decoration:none">Angebotserstellung mit KI</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/" style="color:#4da6ff;text-decoration:none">Ticket-Triage mit KI</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/" style="color:#4da6ff;text-decoration:none">Ersatzteilsuche</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/" style="color:#4da6ff;text-decoration:none">Optimierung von Außendiensteinsätzen</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/" style="color:#4da6ff;text-decoration:none">Rücksendungsverfolgung (RMA)</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/" style="color:#4da6ff;text-decoration:none">Agentenmarktplatz</a> · <a href="https://ziontechgroup.com/zion-app-network/directory-de.html" style="color:#4da6ff;text-decoration:none" hreflang="de">App-Verzeichnis</a></p>
 <p style="margin-top:14px"><a href="https://ziontechgroup.com/en/plans/" style="color:#4da6ff" hreflang="en">Tarife und Preise (auf Englisch)</a> · <a href="https://ziontechgroup.com/de/discovery/#dq" style="color:#4da6ff" lang="de" hreflang="de">Kostenloses Discovery</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p></section>
-<script type="application/json" id="result-copy">["Modell","Geschätzte Monatskosten","VMs / Instanzen ohne Orchestrierung","Verwaltetes Kubernetes","Serverlose Container","Funktionen (FaaS, schwankende Last)","← niedrigste Kosten","Bei gleichmäßiger Dauerlast sind VMs mit Nutzungsbindung meist günstiger. Bei Lastspitzen oder ereignisgesteuerten Aufgaben sind serverlose Optionen meist günstiger."]</script>
+<script type="application/json" id="result-copy">["Modell","Geschätzte Monatskosten","VMs / Instanzen ohne Orchestrierung","Verwaltetes Kubernetes","Serverlose Container","Funktionen (FaaS, schwankende Last)","← niedrigste modellierte Schätzung","Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."]</script>
 </body></html>

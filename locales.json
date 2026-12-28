@@ -54,7 +54,9 @@
       "← lowest modeled estimate",
       "The lowest displayed estimate depends on the assumptions, not a universal winner. It is not a provider quote, a complete cost or a deployment recommendation."
     ],
-    "assumptions": "The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing."
+    "assumptions": "The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing.",
+    "hoursComparison": "Fictional comparison: with 8 vCPUs, 32 GB RAM and on-demand pricing, 730 hours gives USD 304 for VMs and USD 234 for containers. At 400 hours, VMs show USD 166 and containers still show USD 234 because the model already caps container runtime at 400 hours. This is a model effect, not measured savings or equivalent performance. Compare a real change using the same billing units, period and region; no spending or deployment is authorized.",
+    "terraformLink": "Review a before-and-after Terraform cost example"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -111,7 +113,9 @@
       "← menor estimativa modelada",
       "A menor estimativa exibida depende das premissas, não de um vencedor universal. Não é cotação de fornecedor, custo completo nem recomendação de implantação."
     ],
-    "assumptions": "A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher."
+    "assumptions": "A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher.",
+    "hoursComparison": "Comparação fictícia: com 8 vCPUs, 32 GB de RAM e preços sob demanda, 730 horas resultam em US$ 304 para VMs e US$ 234 para contêineres. Com 400 horas, as VMs mostram US$ 166 e os contêineres continuam em US$ 234 porque o modelo já limita sua execução a 400 horas. É um efeito do modelo, não economia medida nem desempenho equivalente. Compare uma mudança real com as mesmas unidades de cobrança, período e região; nenhum gasto ou implantação é autorizado.",
+    "terraformLink": "Confira um exemplo de custo Terraform antes e depois"
   },
   "es": {
     "name": "Español",
@@ -168,7 +172,9 @@
       "← menor estimación modelada",
       "La menor estimación mostrada depende de los supuestos, no de un ganador universal. No es una cotización de proveedor, un coste completo ni una recomendación de despliegue."
     ],
-    "assumptions": "La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir."
+    "assumptions": "La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir.",
+    "hoursComparison": "Comparación ficticia: con 8 vCPU, 32 GB de RAM y precios bajo demanda, 730 horas dan 304 USD para las VM y 234 USD para los contenedores. Con 400 horas, las VM muestran 166 USD y los contenedores siguen en 234 USD porque el modelo ya limita su ejecución a 400 horas. Es un efecto del modelo, no un ahorro medido ni un rendimiento equivalente. Compara un cambio real con las mismas unidades de facturación, periodo y región; no se autoriza ningún gasto ni despliegue.",
+    "terraformLink": "Consulta un ejemplo de coste Terraform antes y después"
   },
   "fr": {
     "name": "Français",
@@ -225,7 +231,9 @@
       "← estimation modélisée la plus basse",
       "L’estimation affichée la plus basse dépend des hypothèses, pas d’une solution toujours gagnante. Ce n’est ni un devis fournisseur, ni un coût complet, ni une recommandation de déploiement."
     ],
-    "assumptions": "L’estimation utilise des tarifs illustratifs fixes en dollars américains et des hypothèses simplifiées. Dans ce modèle, le temps d’exécution des conteneurs est plafonné à 400 heures, avec un minimum de 5 USD avant le facteur d’engagement ; les fonctions ont un minimum de 8 USD et ne bénéficient pas de ce facteur. Ce facteur ne s’applique qu’aux VM, à Kubernetes et aux conteneurs. Le stockage, les transferts réseau, les licences, l’exploitation et les taxes ne sont pas modélisés. Vérifiez les unités de facturation réelles, la charge et les exigences avant de choisir."
+    "assumptions": "L’estimation utilise des tarifs illustratifs fixes en dollars américains et des hypothèses simplifiées. Dans ce modèle, le temps d’exécution des conteneurs est plafonné à 400 heures, avec un minimum de 5 USD avant le facteur d’engagement ; les fonctions ont un minimum de 8 USD et ne bénéficient pas de ce facteur. Ce facteur ne s’applique qu’aux VM, à Kubernetes et aux conteneurs. Le stockage, les transferts réseau, les licences, l’exploitation et les taxes ne sont pas modélisés. Vérifiez les unités de facturation réelles, la charge et les exigences avant de choisir.",
+    "hoursComparison": "Comparaison fictive : avec 8 vCPU, 32 Go de RAM et des tarifs à la demande, 730 heures donnent 304 USD pour les VM et 234 USD pour les conteneurs. À 400 heures, les VM affichent 166 USD et les conteneurs restent à 234 USD car le modèle plafonne déjà leur exécution à 400 heures. C’est un effet du modèle, non une économie mesurée ni une performance équivalente. Comparez une modification réelle avec les mêmes unités de facturation, la même période et la même région ; aucune dépense ni aucun déploiement n’est autorisé.",
+    "terraformLink": "Consulter un exemple de coût Terraform avant et après"
   },
   "de": {
     "name": "Deutsch",
@@ -282,6 +290,8 @@
       "← niedrigste modellierte Schätzung",
       "Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."
     ],
-    "assumptions": "Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen."
+    "assumptions": "Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen.",
+    "hoursComparison": "Fiktiver Vergleich: Bei 8 vCPUs, 32 GB RAM und On-Demand-Preisen ergeben 730 Stunden 304 USD für VMs und 234 USD für Container. Bei 400 Stunden zeigen VMs 166 USD und Container weiterhin 234 USD, weil das Modell ihre Laufzeit bereits auf 400 Stunden begrenzt. Das ist ein Modelleffekt, keine gemessene Einsparung oder gleichwertige Leistung. Vergleichen Sie eine reale Änderung mit denselben Abrechnungseinheiten, demselben Zeitraum und derselben Region; Ausgaben oder die Bereitstellung sind nicht genehmigt.",
+    "terraformLink": "Terraform-Kostenbeispiel vor und nach einer Änderung ansehen"
   }
 }

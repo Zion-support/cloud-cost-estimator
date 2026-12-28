@@ -1,17 +1,16 @@
 # Cloud Cost Estimator
 
-Cloud Cost Estimator — multi-cloud compute & serverless price comparison across AWS, Azure and GCP. Part of the Zion Tech Group App Network.
+Cloud Cost Estimator — a local browser calculator comparing illustrative monthly costs across VM, managed Kubernetes, serverless containers and functions. Part of the Zion Tech Group App Network.
 
 **Live app:** https://ziontechgroup.com/cloud-cost-estimator/
 
 ## About
 Cloud Cost Estimator is a free, browser-based tool from the [Zion App Network](https://ziontechgroup.com/apps/) (700+ open-source AI & IT ops apps). Category: **FinOps & Cloud Tools**.
 
-## Features
-- Side-by-side compute, storage and serverless pricing across AWS/Azure/GCP
-- Right-sizing hints for over-provisioned workloads
-- Region and commitment (RI/Savings Plan) comparisons
-- Exportable estimates for budget reviews
+## What is available
+- Compare deployment models using the same fictional vCPU, RAM and monthly runtime assumptions and one of four illustrative commitment factors.
+- The model uses fixed illustrative USD rates, not live provider, region or commitment quotes. It does not perform rightsizing, retrieve cloud telemetry, compare actual provider offers, or export estimates.
+- Figures are planning inputs only; verify provider-specific rates, billing units, taxes, minimums and human review before purchasing or approving changes.
 
 ## Related apps in the network
 - [Cloud Migration Calculator](https://ziontechgroup.com/cloud-migration-calculator/) — migration TCO ([repo](https://github.com/Zion-support/cloud-migration-calculator))
@@ -27,7 +26,9 @@ Cloud Cost Estimator is a free, browser-based tool from the [Zion App Network](h
 ## Links
 - 🏠 Homepage: https://ziontechgroup.com/
 - 🧰 All tools: https://ziontechgroup.com/tools/
-- 💼 Plans: https://ziontechgroup.com/en/plans/ · Discovery $99: https://ziontechgroup.com/discovery/
+- 💼 Plans: https://ziontechgroup.com/en/plans/ · Free online Discovery: https://ziontechgroup.com/en/discovery/#dq
+
+- Free Discovery in five languages: [English](https://ziontechgroup.com/en/discovery/#dq) · [Português (Brasil)](https://ziontechgroup.com/pt/discovery/#dq) · [Español](https://ziontechgroup.com/es/discovery/#dq) · [Français](https://ziontechgroup.com/fr/discovery/#dq) · [Deutsch](https://ziontechgroup.com/de/discovery/#dq)
 
 ---
 Zion Tech Group · Middletown, DE · kleber@ziontechgroup.com

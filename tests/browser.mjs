@@ -19,7 +19,7 @@ const network = 'https://ziontechgroup.com/zion-app-network/';
 const finderUrl = lang => network+'projects-'+localeCode[lang]+'.html#p-cloud-cost-estimator';
 const directoryUrl = lang => network+'directory-'+localeCode[lang]+'.html';
 const readinessUrl = lang => 'https://ziontechgroup.com/ai-readiness-assessment/' + suffix(lang);
-const discoveryPath = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+const discoveryPath = {en:'/en/discovery/#dq','pt-BR':'/pt/discovery/#dq',es:'/es/discovery/#dq',fr:'/fr/discovery/#dq',de:'/de/discovery/#dq'};
 const discoveryUrl = lang => 'https://ziontechgroup.com' + discoveryPath[lang];
 const plansUrlFor = lang => 'https://ziontechgroup.com' + (lang === 'pt-BR' ? '/plans/' : '/en/plans/');
 const plansLang = lang => lang === 'pt-BR' ? 'pt-BR' : 'en';
@@ -83,9 +83,9 @@ try {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+plansLang(lang)+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Plans fixture</h1></main></html>'});
       }
-      if (url === discoveryUrl(lang) && route.request().method()==='GET') {
+      if (url === discoveryUrl(lang).split('#')[0] && route.request().method()==='GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
-          body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Discovery destination fixture</h1></main></html>'});
+          body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Discovery destination fixture</h1><section id="dq">Free questionnaire</section></main></html>'});
       }
       const file = url.startsWith(home) ? url.slice(home.length) || 'index.html' : '';
       const details = pages.get(file);
@@ -225,14 +225,23 @@ try {
       const planLabels = {en:'Plans & Pricing','pt-BR':'Planos e preços',es:'Planes y precios (en inglés)',fr:'Offres et tarifs (en anglais)',de:'Tarife und Preise (auf Englisch)'};
       assert.equal(await plans.innerText(),planLabels[lang]);
       assert.equal(await discoveryLink.getAttribute('href'),discovery);
-      assert.equal(await discoveryLink.getAttribute('hreflang'),lang==='pt-BR'?null:lang);
+      assert.equal(await discoveryLink.getAttribute('hreflang'),lang);
+      assert.equal(await discoveryLink.getAttribute('lang'),lang);
+      const defaults = async () => Promise.all(['v','m','h','c'].map(id=>page.locator('#'+id).inputValue()));
+      assert.deepEqual(await defaults(),['8','32','730','1']);
+      assert.equal(await page.locator('#res').innerText(),'');
       await plans.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('href'),discovery);
       await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),lang);
-      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),discovery.split('#')[0]);
+      assert.equal(await page.locator('#dq').isVisible(),true);
+      await page.goBack();
+      await page.waitForURL(entryUrl);
+      assert.deepEqual(await defaults(),['8','32','730','1']);
+      assert.equal(await page.locator('#res').innerText(),'');
       assert.ok(requests.slice(requestsBeforeDiscovery).every(([method,url])=>method==='GET'&&
-        (url.startsWith(home)||url===readiness||url===discovery)));
+        (url.startsWith(home)||url===readiness||url===discovery.split('#')[0])));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: native Readiness → Estimator → matching Discovery fixture');
       const requestsBeforePlans = requests.length;

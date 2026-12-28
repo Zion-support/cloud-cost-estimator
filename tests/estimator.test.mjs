@@ -80,7 +80,7 @@ test('the original 20 app links retain order, with verified recovery, Green pick
   const directoryRoot = 'https://ziontechgroup.com/zion-app-network/';
   const directoryFiles = {'en':'directory-en.html','pt-BR':'directory-pt.html','es':'directory-es.html','fr':'directory-fr.html','de':'directory-de.html'};
   const discoveryRoot = 'https://ziontechgroup.com/discovery/';
-  const discoveryPaths = {en:'/en/discovery/','pt-BR':'/discovery/',es:'/es/discovery/',fr:'/fr/discovery/',de:'/de/discovery/'};
+  const discoveryPaths = {en:'/en/discovery/#dq','pt-BR':'/pt/discovery/#dq',es:'/es/discovery/#dq',fr:'/fr/discovery/#dq',de:'/de/discovery/#dq'};
   const discoveryTarget = lang => 'https://ziontechgroup.com'+discoveryPaths[lang];
   for (const [lang,file] of Object.entries(localeFiles)) {
     const html = readFileSync(new URL('../'+file, import.meta.url), 'utf8');
@@ -105,7 +105,7 @@ test('the original 20 app links retain order, with verified recovery, Green pick
     const vendorSuffix = lang === 'en' ? '"' : vendorFolders[lang] + '" hreflang="' + lang + '"';
     assert.ok(html.includes('<a href="' + vendorRoot + vendorSuffix + '>' + data[lang].netLinks[3] + '</a>'),lang);
     assert.ok(html.includes('<a href="' + directoryRoot + directoryFiles[lang] + '" style="color:#4da6ff;text-decoration:none" hreflang="' + lang + '"'), lang);
-    const discoveryAttrs = ' style="color:#4da6ff"' + (lang==='pt-BR'?'':' hreflang="'+lang+'"');
+    const discoveryAttrs = ' style="color:#4da6ff" lang="'+lang+'" hreflang="'+lang+'"';
     assert.ok(html.includes('<a href="'+discoveryTarget(lang)+'"'+discoveryAttrs+'>'),lang);
   }
 });
@@ -123,4 +123,13 @@ test('Plans footer links preserve native language or explicitly disclose English
     const matches = [...html.matchAll(/<a href="https:\/\/ziontechgroup\.com(\/(?:en\/)?plans\/)" style="color:#4da6ff"([^>]*)>([^<]+)<\/a>/g)];
     assert.deepEqual(matches.map(([,href,attrs,label]) => [href,attrs,label]), [expected[lang]], lang);
   }
+});
+
+
+test('README describes the illustrative calculator and all five free native Discovery links', () => {
+  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+  assert.match(readme,/fixed illustrative USD rates, not live provider/);
+  assert.match(readme,/does not perform rightsizing/);
+  assert.doesNotMatch(readme,/Discovery \$99|Exportable estimates|Region and commitment \(RI/);
+  for(const lang of ['en','pt','es','fr','de']) assert.ok(readme.includes('https://ziontechgroup.com/'+lang+'/discovery/#dq'));
 });

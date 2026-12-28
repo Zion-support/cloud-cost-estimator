@@ -55,6 +55,34 @@ const assumptionsContract = {
     "Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."
   ]
 };
+const hoursContract = {
+  "en": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review.html#cost-example",
+    "note": "Fictional comparison: with 8 vCPUs, 32 GB RAM and on-demand pricing, 730 hours gives USD 304 for VMs and USD 234 for containers. At 400 hours, VMs show USD 166 and containers still show USD 234 because the model already caps container runtime at 400 hours. This is a model effect, not measured savings or equivalent performance. Compare a real change using the same billing units, period and region; no spending or deployment is authorized.",
+    "label": "Review a before-and-after Terraform cost example"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-pt-br.html#cost-example",
+    "note": "Comparação fictícia: com 8 vCPUs, 32 GB de RAM e preços sob demanda, 730 horas resultam em US$ 304 para VMs e US$ 234 para contêineres. Com 400 horas, as VMs mostram US$ 166 e os contêineres continuam em US$ 234 porque o modelo já limita sua execução a 400 horas. É um efeito do modelo, não economia medida nem desempenho equivalente. Compare uma mudança real com as mesmas unidades de cobrança, período e região; nenhum gasto ou implantação é autorizado.",
+    "label": "Confira um exemplo de custo Terraform antes e depois"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-es.html#cost-example",
+    "note": "Comparación ficticia: con 8 vCPU, 32 GB de RAM y precios bajo demanda, 730 horas dan 304 USD para las VM y 234 USD para los contenedores. Con 400 horas, las VM muestran 166 USD y los contenedores siguen en 234 USD porque el modelo ya limita su ejecución a 400 horas. Es un efecto del modelo, no un ahorro medido ni un rendimiento equivalente. Compara un cambio real con las mismas unidades de facturación, periodo y región; no se autoriza ningún gasto ni despliegue.",
+    "label": "Consulta un ejemplo de coste Terraform antes y después"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-fr.html#cost-example",
+    "note": "Comparaison fictive : avec 8 vCPU, 32 Go de RAM et des tarifs à la demande, 730 heures donnent 304 USD pour les VM et 234 USD pour les conteneurs. À 400 heures, les VM affichent 166 USD et les conteneurs restent à 234 USD car le modèle plafonne déjà leur exécution à 400 heures. C’est un effet du modèle, non une économie mesurée ni une performance équivalente. Comparez une modification réelle avec les mêmes unités de facturation, la même période et la même région ; aucune dépense ni aucun déploiement n’est autorisé.",
+    "label": "Consulter un exemple de coût Terraform avant et après"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-de.html#cost-example",
+    "note": "Fiktiver Vergleich: Bei 8 vCPUs, 32 GB RAM und On-Demand-Preisen ergeben 730 Stunden 304 USD für VMs und 234 USD für Container. Bei 400 Stunden zeigen VMs 166 USD und Container weiterhin 234 USD, weil das Modell ihre Laufzeit bereits auf 400 Stunden begrenzt. Das ist ein Modelleffekt, keine gemessene Einsparung oder gleichwertige Leistung. Vergleichen Sie eine reale Änderung mit denselben Abrechnungseinheiten, demselben Zeitraum und derselben Region; Ausgaben oder die Bereitstellung sind nicht genehmigt.",
+    "label": "Terraform-Kostenbeispiel vor und nach einer Änderung ansehen"
+  }
+};
+
 const exact = [['1',[234,304,340,22336]],['0.72',[168,219,245,22336]],['0.55',[128,167,187,22336]],['0.35',[82,106,119,22336]]];
 
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
@@ -91,6 +119,10 @@ try {
       if (vendor && route.request().method() === 'GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
           body:'<!doctype html><html lang="'+vendor+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Vendor comparator fixture</h1></main></html>'});
+      }
+      if (url === hoursContract[lang].href.split('#')[0] && route.request().method()==='GET') {
+        return route.fulfill({contentType:'text/html;charset=utf-8',
+          body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h2 id="cost-example" tabindex="-1">Cost review fixture</h2><table><tbody><tr><td>4</td><td>25</td><td>100</td></tr><tr><td>5</td><td>25</td><td>125</td></tr></tbody></table><a id="cost-estimator-link" href="'+home+suffix(lang)+'#estimator-title">Return to estimator</a></main></html>'});
       }
       if (url === finderUrl(lang).split('#')[0] && route.request().method()==='GET') {
         return route.fulfill({contentType:'text/html;charset=utf-8',
@@ -287,6 +319,38 @@ try {
         (url.startsWith(home)||url===plansUrl)));
       assert.deepEqual(errors,[]);
       console.log(lang+' '+width+'px: keyboard Plans link and destination language verified');
+      const beforeHours=requests.length;
+      await page.goto(estimator);
+      const scenario=hoursContract[lang];
+      assert.equal(await page.locator('#hours-comparison').innerText(),scenario.note);
+      assert.equal(await page.locator('#terraform-review-link').innerText(),scenario.label);
+      assert.deepEqual(await defaults(),['8','32','730','1']);
+      const currency = new Intl.NumberFormat(lang,{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0});
+      for(const [hours,amounts] of [['730',[234,304,340,22336]],['400',[166,186,234,12239]]]){
+        await page.locator('#h').fill(hours);
+        await page.locator('#estimate').press('Enter');
+        assert.deepEqual(await page.locator('#res tbody tr td:nth-child(2)').allTextContents(),amounts.map(n=>currency.format(n)));
+      }
+      await page.locator('#estimate').press('Tab');
+      assert.equal(await page.locator('#terraform-review-link:focus').count(),1);
+      assert.equal(await page.locator('#terraform-review-link').getAttribute('href'),scenario.href);
+      assert.equal(await page.locator('#terraform-review-link').getAttribute('lang'),lang);
+      assert.equal(await page.locator('#terraform-review-link').getAttribute('hreflang'),lang);
+      assert.equal(await page.locator('#terraform-review-link').getAttribute('aria-describedby'),'hours-comparison');
+      await Promise.all([page.waitForURL(scenario.href),page.keyboard.press('Enter')]);
+      await page.locator('#cost-example:focus').waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),scenario.href.split('#')[0]);
+      assert.equal(await page.locator('input,form').count(),0);
+      assert.deepEqual(await page.locator('tbody td').allTextContents(),['4','25','100','5','25','125']);
+      assert.equal(await page.locator('#cost-estimator-link').getAttribute('href'),estimator);
+      await Promise.all([page.waitForURL(estimator),page.locator('#cost-estimator-link').press('Enter')]);
+      await page.locator('#estimator-title:focus').waitFor();
+      assert.deepEqual(await defaults(),['8','32','730','1']);
+      assert.equal(await page.locator('#res').innerText(),'');
+      assert.ok(requests.slice(beforeHours).every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===scenario.href.split('#')[0])));
+      assert.deepEqual(errors,[]);
+      console.log(lang+' '+width+'px: two hours cases, native Terraform keyboard round trip and default state passed');
 
 
     } finally { await page.close(); }

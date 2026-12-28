@@ -51,9 +51,10 @@
       "Managed Kubernetes",
       "Serverless containers",
       "Functions (FaaS, bursty)",
-      "← cheapest",
-      "Always-on steady load → VMs with commitments win. Spiky/event-driven → serverless wins."
-    ]
+      "← lowest modeled estimate",
+      "The lowest displayed estimate depends on the assumptions, not a universal winner. It is not a provider quote, a complete cost or a deployment recommendation."
+    ],
+    "assumptions": "The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -107,9 +108,10 @@
       "Kubernetes gerenciado",
       "Contêineres sem servidor",
       "Funções (FaaS, carga intermitente)",
-      "← menor custo",
-      "Para cargas contínuas e estáveis, VMs com compromisso de uso tendem a custar menos. Para picos ou tarefas acionadas por eventos, opções sem servidor tendem a custar menos."
-    ]
+      "← menor estimativa modelada",
+      "A menor estimativa exibida depende das premissas, não de um vencedor universal. Não é cotação de fornecedor, custo completo nem recomendação de implantação."
+    ],
+    "assumptions": "A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher."
   },
   "es": {
     "name": "Español",
@@ -163,9 +165,10 @@
       "Kubernetes gestionado",
       "Contenedores sin servidor",
       "Funciones (FaaS, carga intermitente)",
-      "← menor coste",
-      "Para cargas estables y continuas, las VM con compromiso de uso suelen costar menos. Para picos o tareas basadas en eventos, las opciones sin servidor suelen costar menos."
-    ]
+      "← menor estimación modelada",
+      "La menor estimación mostrada depende de los supuestos, no de un ganador universal. No es una cotización de proveedor, un coste completo ni una recomendación de despliegue."
+    ],
+    "assumptions": "La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir."
   },
   "fr": {
     "name": "Français",
@@ -219,9 +222,10 @@
       "Kubernetes géré",
       "Conteneurs sans serveur",
       "Fonctions (FaaS, charge intermittente)",
-      "← coût le plus bas",
-      "Pour les charges stables et continues, les VM avec engagement coûtent généralement moins cher. Pour les pics ou les tâches déclenchées par des événements, les solutions sans serveur coûtent généralement moins cher."
-    ]
+      "← estimation modélisée la plus basse",
+      "L’estimation affichée la plus basse dépend des hypothèses, pas d’une solution toujours gagnante. Ce n’est ni un devis fournisseur, ni un coût complet, ni une recommandation de déploiement."
+    ],
+    "assumptions": "L’estimation utilise des tarifs illustratifs fixes en dollars américains et des hypothèses simplifiées. Dans ce modèle, le temps d’exécution des conteneurs est plafonné à 400 heures, avec un minimum de 5 USD avant le facteur d’engagement ; les fonctions ont un minimum de 8 USD et ne bénéficient pas de ce facteur. Ce facteur ne s’applique qu’aux VM, à Kubernetes et aux conteneurs. Le stockage, les transferts réseau, les licences, l’exploitation et les taxes ne sont pas modélisés. Vérifiez les unités de facturation réelles, la charge et les exigences avant de choisir."
   },
   "de": {
     "name": "Deutsch",
@@ -275,8 +279,9 @@
       "Verwaltetes Kubernetes",
       "Serverlose Container",
       "Funktionen (FaaS, schwankende Last)",
-      "← niedrigste Kosten",
-      "Bei gleichmäßiger Dauerlast sind VMs mit Nutzungsbindung meist günstiger. Bei Lastspitzen oder ereignisgesteuerten Aufgaben sind serverlose Optionen meist günstiger."
-    ]
+      "← niedrigste modellierte Schätzung",
+      "Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."
+    ],
+    "assumptions": "Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen."
   }
 }

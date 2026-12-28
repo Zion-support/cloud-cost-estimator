@@ -8,6 +8,34 @@ const localeFiles = {
   en: 'index.html', 'pt-BR': 'index-pt-br.html', es: 'index-es.html', fr: 'index-fr.html', de: 'index-de.html',
 };
 
+const hoursContract = {
+  "en": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review.html#cost-example",
+    "note": "Fictional comparison: with 8 vCPUs, 32 GB RAM and on-demand pricing, 730 hours gives USD 304 for VMs and USD 234 for containers. At 400 hours, VMs show USD 166 and containers still show USD 234 because the model already caps container runtime at 400 hours. This is a model effect, not measured savings or equivalent performance. Compare a real change using the same billing units, period and region; no spending or deployment is authorized.",
+    "label": "Review a before-and-after Terraform cost example"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-pt-br.html#cost-example",
+    "note": "Comparação fictícia: com 8 vCPUs, 32 GB de RAM e preços sob demanda, 730 horas resultam em US$ 304 para VMs e US$ 234 para contêineres. Com 400 horas, as VMs mostram US$ 166 e os contêineres continuam em US$ 234 porque o modelo já limita sua execução a 400 horas. É um efeito do modelo, não economia medida nem desempenho equivalente. Compare uma mudança real com as mesmas unidades de cobrança, período e região; nenhum gasto ou implantação é autorizado.",
+    "label": "Confira um exemplo de custo Terraform antes e depois"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-es.html#cost-example",
+    "note": "Comparación ficticia: con 8 vCPU, 32 GB de RAM y precios bajo demanda, 730 horas dan 304 USD para las VM y 234 USD para los contenedores. Con 400 horas, las VM muestran 166 USD y los contenedores siguen en 234 USD porque el modelo ya limita su ejecución a 400 horas. Es un efecto del modelo, no un ahorro medido ni un rendimiento equivalente. Compara un cambio real con las mismas unidades de facturación, periodo y región; no se autoriza ningún gasto ni despliegue.",
+    "label": "Consulta un ejemplo de coste Terraform antes y después"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-fr.html#cost-example",
+    "note": "Comparaison fictive : avec 8 vCPU, 32 Go de RAM et des tarifs à la demande, 730 heures donnent 304 USD pour les VM et 234 USD pour les conteneurs. À 400 heures, les VM affichent 166 USD et les conteneurs restent à 234 USD car le modèle plafonne déjà leur exécution à 400 heures. C’est un effet du modèle, non une économie mesurée ni une performance équivalente. Comparez une modification réelle avec les mêmes unités de facturation, la même période et la même région ; aucune dépense ni aucun déploiement n’est autorisé.",
+    "label": "Consulter un exemple de coût Terraform avant et après"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/terraform-cost-guard/cost-review-de.html#cost-example",
+    "note": "Fiktiver Vergleich: Bei 8 vCPUs, 32 GB RAM und On-Demand-Preisen ergeben 730 Stunden 304 USD für VMs und 234 USD für Container. Bei 400 Stunden zeigen VMs 166 USD und Container weiterhin 234 USD, weil das Modell ihre Laufzeit bereits auf 400 Stunden begrenzt. Das ist ein Modelleffekt, keine gemessene Einsparung oder gleichwertige Leistung. Vergleichen Sie eine reale Änderung mit denselben Abrechnungseinheiten, demselben Zeitraum und derselben Region; Ausgaben oder die Bereitstellung sind nicht genehmigt.",
+    "label": "Terraform-Kostenbeispiel vor und nach einer Änderung ansehen"
+  }
+};
+
 test('live example keeps the same amounts and models under all commitments', () => {
   const exact = [
     [1, [234,304,340,22336]], [0.72,[168,219,245,22336]],
@@ -95,7 +123,10 @@ test('the original 20 app links retain order, with verified recovery, Green pick
       if (href === vendorRoot) return href + vendorFolders[lang];
       return href;
     });
-    assert.deepEqual([...html.matchAll(/<a href="(https:[^"]+)"/g)].map(match=>match[1]), expected, lang);
+    const actual=[...html.matchAll(/<a href="(https:[^"]+)"/g)].map(match=>match[1]);
+    assert.equal(actual.length,21,lang);
+    assert.equal(actual[2],hoursContract[lang].href,lang);
+    assert.deepEqual(actual.filter((_,i)=>i!==2), expected, lang);
     const suffix = lang === 'en' ? '"' : file + '#planner-title" hreflang="' + lang + '"';
     assert.ok(html.includes('<a href="' + recoveryRoot + suffix), lang);
     const greenSuffix = lang === 'en' ? '"' : file + '" hreflang="' + lang + '"';
@@ -176,4 +207,17 @@ test('visible model assumptions and result copy do not promise a universal winne
   // Counterexamples to the old always-on/bursty winner claim are already in the preserved model.
   assert.equal(estimateRows(8,32,730,0.72)[0].model,2);
   assert.equal(estimateRows(2,4,100,1)[0].model,0);
+});
+
+test('fictional hour comparison exposes the model cap and exact native Terraform link', () => {
+  for (const [lang,file] of Object.entries(localeFiles)) {
+    const {href,note,label}=hoursContract[lang];
+    const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    assert.equal(data[lang].hoursComparison,note);
+    assert.equal(data[lang].terraformLink,label);
+    assert.equal(source.split('<p id="hours-comparison">'+note+'</p>').length,2,lang);
+    assert.equal(source.split('<a href="'+href+'" id="terraform-review-link" lang="'+lang+'" hreflang="'+lang+'" aria-describedby="hours-comparison">'+label+'</a>').length,2,lang);
+  }
+  const values = h => Object.fromEntries(estimateRows(8,32,h,1).map(({model,cost})=>[model,Number(cost.toFixed(0))]));
+  assert.deepEqual([values(730)[0],values(730)[2],values(400)[0],values(400)[2]],[304,234,166,234]);
 });

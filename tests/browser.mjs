@@ -28,6 +28,33 @@ for (const lang of langs) mime.set(suffix(lang) || 'index.html','text/html');
 const pages = new Map([...mime].map(([key,type]) => [key,{
   type, text: readFileSync(new URL('../'+key,import.meta.url),'utf8'),
 }]));
+const assumptionsContract = {
+  "en": [
+    "The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing.",
+    "← lowest modeled estimate",
+    "The lowest displayed estimate depends on the assumptions, not a universal winner. It is not a provider quote, a complete cost or a deployment recommendation."
+  ],
+  "pt-BR": [
+    "A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher.",
+    "← menor estimativa modelada",
+    "A menor estimativa exibida depende das premissas, não de um vencedor universal. Não é cotação de fornecedor, custo completo nem recomendação de implantação."
+  ],
+  "es": [
+    "La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir.",
+    "← menor estimación modelada",
+    "La menor estimación mostrada depende de los supuestos, no de un ganador universal. No es una cotización de proveedor, un coste completo ni una recomendación de despliegue."
+  ],
+  "fr": [
+    "L’estimation utilise des tarifs illustratifs fixes en dollars américains et des hypothèses simplifiées. Dans ce modèle, le temps d’exécution des conteneurs est plafonné à 400 heures, avec un minimum de 5 USD avant le facteur d’engagement ; les fonctions ont un minimum de 8 USD et ne bénéficient pas de ce facteur. Ce facteur ne s’applique qu’aux VM, à Kubernetes et aux conteneurs. Le stockage, les transferts réseau, les licences, l’exploitation et les taxes ne sont pas modélisés. Vérifiez les unités de facturation réelles, la charge et les exigences avant de choisir.",
+    "← estimation modélisée la plus basse",
+    "L’estimation affichée la plus basse dépend des hypothèses, pas d’une solution toujours gagnante. Ce n’est ni un devis fournisseur, ni un coût complet, ni une recommandation de déploiement."
+  ],
+  "de": [
+    "Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen.",
+    "← niedrigste modellierte Schätzung",
+    "Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."
+  ]
+};
 const exact = [['1',[234,304,340,22336]],['0.72',[168,219,245,22336]],['0.55',[128,167,187,22336]],['0.35',[82,106,119,22336]]];
 
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
@@ -106,6 +133,9 @@ try {
       assert.equal(await page.locator('nav a[hreflang]').count(),5);
       assert.equal(await page.locator('form').count(),0);
       assert.equal(await page.locator('#res').getAttribute('role'),'status');
+      const [note,badge,context]=assumptionsContract[lang];
+      assert.equal(await page.locator('#estimate-assumptions').innerText(),note);
+      assert.equal(await page.locator('#estimate').getAttribute('aria-describedby'),'estimate-assumptions');
       for (let i=0;i<4;i++) assert.equal(await page.getByLabel(x.labels[i],{exact:true}).count(),1);
       assert.deepEqual(await page.locator('select option').allTextContents(), x.options);
       for (const [value,nums] of exact) {
@@ -117,6 +147,9 @@ try {
         assert.deepEqual(await page.locator('#res th').allTextContents(),x.result.slice(0,2));
         assert.equal(await page.locator('#res tr b').innerText(),x.result[6]);
         assert.equal(await page.locator('#res p').innerText(),x.result[7]);
+        assert.equal(await page.locator('#res tr b').innerText(),badge);
+        assert.equal(await page.locator('#res p').innerText(),context);
+        assert.equal(await page.locator('#estimate-assumptions').innerText(),note);
         const currency = new Intl.NumberFormat(lang,{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0});
         assert.deepEqual(await page.locator('#res tbody tr td:nth-child(2)').allTextContents(),nums.map(n=>currency.format(n)));
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);

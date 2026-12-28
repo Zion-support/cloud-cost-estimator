@@ -35,11 +35,12 @@ function render(lang, x) {
     '</nav>',
     '<h1 id="estimator-title" tabindex="-1">☁️ ' + esc(x.heading) + '</h1>',
     '<p style="color:#aab6d0">' + esc(x.intro) + ' ' + a(hub, 'Zion Tech Group') + '.</p>',
+    '<p id="estimate-assumptions">' + esc(x.assumptions) + '</p>',
     ...[['v', 8], ['m', 32], ['h', 730]].map(([id,value],i) =>
       '<label for="' + id + '">' + esc(x.labels[i]) + '</label><input id="' + id + '" type="number" value="' + value + '">'),
     '<label for="c">' + esc(x.labels[3]) + '</label><select id="c">',
     ...['1', '0.72', '0.55', '0.35'].map((value, i) => '<option value="' + value + '">' + esc(x.options[i]) + '</option>'),
-    '</select><button id="estimate" type="button">' + esc(x.estimate) + '</button>',
+    '</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">' + esc(x.estimate) + '</button>',
     '<div id="res" role="status" aria-live="polite"></div>',
     '<section class="net"><h2>' + esc(x.net) + '</h2><ul>',
     ...net.map((url, i) => {

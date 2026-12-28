@@ -21,6 +21,7 @@
 </nav>
 <h1 id="estimator-title" tabindex="-1">☁️ Estimador de custo de nuvem</h1>
 <p style="color:#aab6d0">Estime o custo mensal da mesma carga de trabalho em diferentes modelos de implantação. Os preços sob demanda são ilustrativos. Ferramenta gratuita da <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p id="estimate-assumptions">A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher.</p>
 <label for="v">vCPUs necessárias</label><input id="v" type="number" value="8">
 <label for="m">Memória RAM (GB)</label><input id="m" type="number" value="32">
 <label for="h">Horas de execução por mês (730 = operação contínua)</label><input id="h" type="number" value="730">
@@ -29,7 +30,7 @@
 <option value="0.72">Plano de economia de 1 ano (~−28%)</option>
 <option value="0.55">Reserva de 3 anos (~−45%)</option>
 <option value="0.35">Spot/instância preemptiva (~−65%)</option>
-</select><button id="estimate" type="button">Estimar</button>
+</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">Estimar</button>
 <div id="res" role="status" aria-live="polite"></div>
 <section class="net"><h2>Rede de apps de IA da Zion</h2><ul>
 <li><a href="https://ziontechgroup.com">Zion Tech Group: portal principal</a></li>
@@ -46,5 +47,5 @@
 <p style="color:#9fb0d0;margin-top:8px">Explore mais ferramentas gratuitas de IA e operações de TI:</p>
 <p style="margin-top:10px;font-size:.92rem"><a href="https://ziontechgroup.com/zion-ai-quote-builder/" style="color:#4da6ff;text-decoration:none">Gerador de cotações com IA</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/" style="color:#4da6ff;text-decoration:none">Triagem de chamados com IA</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/" style="color:#4da6ff;text-decoration:none">Comparador de peças de reposição</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/" style="color:#4da6ff;text-decoration:none">Otimizador de atendimento em campo</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/" style="color:#4da6ff;text-decoration:none">Controle de devoluções (RMA)</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/" style="color:#4da6ff;text-decoration:none">Marketplace de agentes</a> · <a href="https://ziontechgroup.com/zion-app-network/directory-pt.html" style="color:#4da6ff;text-decoration:none" hreflang="pt-BR">Diretório de apps</a></p>
 <p style="margin-top:14px"><a href="https://ziontechgroup.com/plans/" style="color:#4da6ff" hreflang="pt-BR">Planos e preços</a> · <a href="https://ziontechgroup.com/pt/discovery/#dq" style="color:#4da6ff" lang="pt-BR" hreflang="pt-BR">Discovery gratuito</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p></section>
-<script type="application/json" id="result-copy">["Modelo","Estimativa mensal","VMs / instâncias sem orquestração","Kubernetes gerenciado","Contêineres sem servidor","Funções (FaaS, carga intermitente)","← menor custo","Para cargas contínuas e estáveis, VMs com compromisso de uso tendem a custar menos. Para picos ou tarefas acionadas por eventos, opções sem servidor tendem a custar menos."]</script>
+<script type="application/json" id="result-copy">["Modelo","Estimativa mensal","VMs / instâncias sem orquestração","Kubernetes gerenciado","Contêineres sem servidor","Funções (FaaS, carga intermitente)","← menor estimativa modelada","A menor estimativa exibida depende das premissas, não de um vencedor universal. Não é cotação de fornecedor, custo completo nem recomendação de implantação."]</script>
 </body></html>

@@ -21,6 +21,7 @@
 </nav>
 <h1 id="estimator-title" tabindex="-1">☁️ Estimador de costes en la nube</h1>
 <p style="color:#aab6d0">Estima el coste mensual de la misma carga de trabajo en distintos modelos de despliegue. Los precios bajo demanda son ilustrativos. Herramienta gratuita de <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p id="estimate-assumptions">La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir.</p>
 <label for="v">vCPU necesarias</label><input id="v" type="number" value="8">
 <label for="m">Memoria RAM (GB)</label><input id="m" type="number" value="32">
 <label for="h">Horas de ejecución al mes (730 = ejecución continua)</label><input id="h" type="number" value="730">
@@ -29,7 +30,7 @@
 <option value="0.72">Plan de ahorro de 1 año (~−28 %)</option>
 <option value="0.55">Reserva de 3 años (~−45 %)</option>
 <option value="0.35">Spot/instancia interrumpible (~−65 %)</option>
-</select><button id="estimate" type="button">Estimar</button>
+</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">Estimar</button>
 <div id="res" role="status" aria-live="polite"></div>
 <section class="net"><h2>Red de aplicaciones de IA de Zion</h2><ul>
 <li><a href="https://ziontechgroup.com">Zion Tech Group: portal principal</a></li>
@@ -46,5 +47,5 @@
 <p style="color:#9fb0d0;margin-top:8px">Explora más herramientas gratuitas de IA y operaciones de TI:</p>
 <p style="margin-top:10px;font-size:.92rem"><a href="https://ziontechgroup.com/zion-ai-quote-builder/" style="color:#4da6ff;text-decoration:none">Generador de presupuestos con IA</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/" style="color:#4da6ff;text-decoration:none">Clasificación de solicitudes con IA</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/" style="color:#4da6ff;text-decoration:none">Buscador de repuestos</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/" style="color:#4da6ff;text-decoration:none">Optimizador de asistencia en campo</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/" style="color:#4da6ff;text-decoration:none">Seguimiento de devoluciones (RMA)</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/" style="color:#4da6ff;text-decoration:none">Mercado de agentes</a> · <a href="https://ziontechgroup.com/zion-app-network/directory-es.html" style="color:#4da6ff;text-decoration:none" hreflang="es">Directorio de aplicaciones</a></p>
 <p style="margin-top:14px"><a href="https://ziontechgroup.com/en/plans/" style="color:#4da6ff" hreflang="en">Planes y precios (en inglés)</a> · <a href="https://ziontechgroup.com/es/discovery/#dq" style="color:#4da6ff" lang="es" hreflang="es">Discovery gratuito</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p></section>
-<script type="application/json" id="result-copy">["Modelo","Estimación mensual","VM / instancias sin orquestación","Kubernetes gestionado","Contenedores sin servidor","Funciones (FaaS, carga intermitente)","← menor coste","Para cargas estables y continuas, las VM con compromiso de uso suelen costar menos. Para picos o tareas basadas en eventos, las opciones sin servidor suelen costar menos."]</script>
+<script type="application/json" id="result-copy">["Modelo","Estimación mensual","VM / instancias sin orquestación","Kubernetes gestionado","Contenedores sin servidor","Funciones (FaaS, carga intermitente)","← menor estimación modelada","La menor estimación mostrada depende de los supuestos, no de un ganador universal. No es una cotización de proveedor, un coste completo ni una recomendación de despliegue."]</script>
 </body></html>

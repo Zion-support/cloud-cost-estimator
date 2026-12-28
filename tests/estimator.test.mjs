@@ -133,3 +133,47 @@ test('README describes the illustrative calculator and all five free native Disc
   assert.doesNotMatch(readme,/Discovery \$99|Exportable estimates|Region and commitment \(RI/);
   for(const lang of ['en','pt','es','fr','de']) assert.ok(readme.includes('https://ziontechgroup.com/'+lang+'/discovery/#dq'));
 });
+
+const assumptionsContract = {
+  "en": [
+    "The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing.",
+    "← lowest modeled estimate",
+    "The lowest displayed estimate depends on the assumptions, not a universal winner. It is not a provider quote, a complete cost or a deployment recommendation."
+  ],
+  "pt-BR": [
+    "A estimativa usa tarifas ilustrativas fixas em dólares americanos e premissas simplificadas. Neste modelo, a execução de contêineres é limitada a 400 horas, com mínimo de US$ 5 antes do fator de contratação; as funções têm mínimo de US$ 8 e não recebem esse fator. O fator se aplica apenas a VMs, Kubernetes e contêineres. Armazenamento, transferência de rede, licenças, operações e tributos não são modelados. Valide as unidades de cobrança reais, a carga de trabalho e os requisitos antes de escolher.",
+    "← menor estimativa modelada",
+    "A menor estimativa exibida depende das premissas, não de um vencedor universal. Não é cotação de fornecedor, custo completo nem recomendação de implantação."
+  ],
+  "es": [
+    "La estimación usa tarifas ilustrativas fijas en dólares estadounidenses y supuestos simplificados. En este modelo, la ejecución de contenedores se limita a 400 horas, con un mínimo de USD 5 antes del factor de contratación; las funciones tienen un mínimo de USD 8 y no reciben ese factor. El factor solo se aplica a VM, Kubernetes y contenedores. No se modelan almacenamiento, transferencia de red, licencias, operaciones ni impuestos. Valide las unidades de facturación reales, la carga de trabajo y los requisitos antes de elegir.",
+    "← menor estimación modelada",
+    "La menor estimación mostrada depende de los supuestos, no de un ganador universal. No es una cotización de proveedor, un coste completo ni una recomendación de despliegue."
+  ],
+  "fr": [
+    "L’estimation utilise des tarifs illustratifs fixes en dollars américains et des hypothèses simplifiées. Dans ce modèle, le temps d’exécution des conteneurs est plafonné à 400 heures, avec un minimum de 5 USD avant le facteur d’engagement ; les fonctions ont un minimum de 8 USD et ne bénéficient pas de ce facteur. Ce facteur ne s’applique qu’aux VM, à Kubernetes et aux conteneurs. Le stockage, les transferts réseau, les licences, l’exploitation et les taxes ne sont pas modélisés. Vérifiez les unités de facturation réelles, la charge et les exigences avant de choisir.",
+    "← estimation modélisée la plus basse",
+    "L’estimation affichée la plus basse dépend des hypothèses, pas d’une solution toujours gagnante. Ce n’est ni un devis fournisseur, ni un coût complet, ni une recommandation de déploiement."
+  ],
+  "de": [
+    "Die Schätzung verwendet feste beispielhafte US-Dollar-Tarife und vereinfachte Annahmen. Die Laufzeit der Container ist in diesem Modell auf 400 Stunden begrenzt, mit einem Mindestbetrag von 5 USD vor Anwendung des Bindungsfaktors; Funktionen haben einen Mindestbetrag von 8 USD und keinen Bindungsfaktor. Der Faktor gilt nur für VMs, Kubernetes und Container. Speicher, Netzwerkübertragung, Lizenzen, Betrieb und Steuern werden nicht modelliert. Prüfen Sie vor der Auswahl die tatsächlichen Abrechnungseinheiten, die Arbeitslast und Anforderungen.",
+    "← niedrigste modellierte Schätzung",
+    "Die niedrigste angezeigte Schätzung hängt von den Annahmen ab; es gibt keinen allgemeinen Gewinner. Sie ist weder ein Anbieterangebot noch eine vollständige Kostenermittlung oder eine Bereitstellungsempfehlung."
+  ]
+};
+
+test('visible model assumptions and result copy do not promise a universal winner', () => {
+  for (const [lang,file] of Object.entries(localeFiles)) {
+    const [note,badge,context]=assumptionsContract[lang];
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    assert.equal(data[lang].assumptions,note,lang);
+    assert.deepEqual(data[lang].result.slice(6),[badge,context],lang);
+    assert.equal(html.split('<p id="estimate-assumptions">'+note+'</p>').length,2,lang);
+    assert.ok(html.includes('id="estimate" type="button" aria-describedby="estimate-assumptions"'),lang);
+    const json=html.match(/<script type="application\/json" id="result-copy">([\s\S]*?)<\/script>/)?.[1];
+    assert.deepEqual(JSON.parse(json).slice(6),[badge,context],lang);
+  }
+  // Counterexamples to the old always-on/bursty winner claim are already in the preserved model.
+  assert.equal(estimateRows(8,32,730,0.72)[0].model,2);
+  assert.equal(estimateRows(2,4,100,1)[0].model,0);
+});

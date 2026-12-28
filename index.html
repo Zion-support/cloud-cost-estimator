@@ -21,6 +21,7 @@
 </nav>
 <h1 id="estimator-title" tabindex="-1">☁️ Cloud Cost Estimator</h1>
 <p style="color:#aab6d0">Rough monthly cost of the same workload across deployment models. Illustrative on-demand pricing. Free tool by <a href="https://ziontechgroup.com">Zion Tech Group</a>.</p>
+<p id="estimate-assumptions">The estimate uses fixed example USD rates and simplified assumptions. Container runtime is capped at 400 hours in this model, with a $5 minimum before the commitment factor; functions have an $8 minimum and no commitment factor. The factor applies to VM, Kubernetes and containers only. Storage, network transfer, licensing, operations and taxes are not modeled. Validate actual billing units, workload and requirements before choosing.</p>
 <label for="v">vCPUs needed</label><input id="v" type="number" value="8">
 <label for="m">RAM (GB)</label><input id="m" type="number" value="32">
 <label for="h">Hours/month running (730 = always on)</label><input id="h" type="number" value="730">
@@ -29,7 +30,7 @@
 <option value="0.72">1-year savings plan (~-28%)</option>
 <option value="0.55">3-year reserved (~-45%)</option>
 <option value="0.35">Spot/preemptible (~-65%)</option>
-</select><button id="estimate" type="button">Estimate</button>
+</select><button id="estimate" type="button" aria-describedby="estimate-assumptions">Estimate</button>
 <div id="res" role="status" aria-live="polite"></div>
 <section class="net"><h2>Zion AI Apps Network</h2><ul>
 <li><a href="https://ziontechgroup.com">Zion Tech Group — Main Hub</a></li>
@@ -46,5 +47,5 @@
 <p style="color:#9fb0d0;margin-top:8px">Explore more free AI &amp; IT ops tools:</p>
 <p style="margin-top:10px;font-size:.92rem"><a href="https://ziontechgroup.com/zion-ai-quote-builder/" style="color:#4da6ff;text-decoration:none">AI Quote Builder</a> · <a href="https://ziontechgroup.com/zion-ai-ticket-triage/" style="color:#4da6ff;text-decoration:none">AI Ticket Triage</a> · <a href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/" style="color:#4da6ff;text-decoration:none">Spare Parts Matcher</a> · <a href="https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/" style="color:#4da6ff;text-decoration:none">Field Dispatch Optimizer</a> · <a href="https://ziontechgroup.com/zion-ai-rma-tracker/" style="color:#4da6ff;text-decoration:none">RMA Tracker</a> · <a href="https://ziontechgroup.com/zion-ai-agent-marketplace/" style="color:#4da6ff;text-decoration:none">Agent Marketplace</a> · <a href="https://ziontechgroup.com/zion-app-network/directory-en.html" style="color:#4da6ff;text-decoration:none" hreflang="en">Apps Directory</a></p>
 <p style="margin-top:14px"><a href="https://ziontechgroup.com/en/plans/" style="color:#4da6ff">Plans &amp; Pricing</a> · <a href="https://ziontechgroup.com/en/discovery/#dq" style="color:#4da6ff" lang="en" hreflang="en">Free Discovery</a> · <a href="https://ziontechgroup.com/">ziontechgroup.com</a></p></section>
-<script type="application/json" id="result-copy">["Model","Est. monthly","VM / bare instances","Managed Kubernetes","Serverless containers","Functions (FaaS, bursty)","← cheapest","Always-on steady load → VMs with commitments win. Spiky/event-driven → serverless wins."]</script>
+<script type="application/json" id="result-copy">["Model","Est. monthly","VM / bare instances","Managed Kubernetes","Serverless containers","Functions (FaaS, bursty)","← lowest modeled estimate","The lowest displayed estimate depends on the assumptions, not a universal winner. It is not a provider quote, a complete cost or a deployment recommendation."]</script>
 </body></html>
